@@ -46,7 +46,7 @@ for lang in ['es', 'de']:
                 r['au'][v] = {'ll': [c['author'], c['speaker_place'], c['licence'], c['commons_url']]}
             if word in PROTO[lang]:
                 i = PROTO[lang].index(word)
-                src = os.path.join(ROOT, '..', 'prototype', 'audio', v, f'w{i}.mp3')
+                src = os.path.join(os.environ.get('PROTO_AUDIO', '/mnt/project-files/prototype/audio'), v, f'w{i}.mp3')
                 dst = os.path.join(ROOT, 'audio', 'tts', v, slug(word) + '.mp3')
                 if os.path.exists(src):
                     os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst)
