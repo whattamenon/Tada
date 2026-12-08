@@ -6,6 +6,7 @@ import { fx, say, canSay, clipFor, CAN_VIBRATE, IS_IOS, unlockAudio } from './me
 import { $, $$, esc, icon, flag, toast, openSheet, closeSheet, sheetOpen, RM, vbadge, VWORD } from './ui.js';
 import { WORDMARK } from './wordmark.js';
 
+const APP_VERSION = '0.1.0';
 const app = $('#app');
 const screen = id => { let s = $('#' + id); if (!s) { s = document.createElement('section'); s.id = id; s.className = 'screen'; s.hidden = true; app.insertBefore(s, $('#toast')); } return s; };
 function show(id, html, { cls = '', focus = true } = {}) {
@@ -335,6 +336,7 @@ async function aboutSheet() {
     <div class="panel">${rows.map(c => `<a class="row" href="${esc(c.commons_url)}" target="_blank" rel="noopener"><span class="grow"><span class="t-body" lang="${c.variant.slice(0, 2)}" translate="no" style="font-weight:600">${esc(c.word)}</span><span class="t-label soft" style="font-weight:400">${esc(c.author)}, ${esc(c.speaker_place)} · ${esc(c.licence)}</span></span></a>`).join('')}</div>
     <p class="t-body"><b>Other voices:</b> your device’s own voice, or Piper voices (carlfm, public domain; Thorsten, CC0).</p>
     <p class="t-body"><b>Fonts:</b> Unbounded and Inter, SIL Open Font License.</p>
+    <p class="t-caption soft">Version ${APP_VERSION}</p>
   </div>`);
 }
 

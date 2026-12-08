@@ -20,6 +20,10 @@ python3 -m http.server 8000
 - `audio/ll/`: human recordings from Lingua Libre. `audio/tts/`: Piper fallback clips.
 - `sw.js`: offline cache. Bump `VERSION` on every release.
 
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## Content status
 
 Translations and example sentences are drafts written with AI help and still need a native speaker's review.
