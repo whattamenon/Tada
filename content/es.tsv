@@ -1,103 +1,104 @@
-# Tadá · Spanish · First 100. Word choice: wordfreq (CC BY-SA 4.0) top Spanish words, content words kept.
-# Glosses, notes, sentences and translations: Claude draft, NEEDS NATIVE REVIEW (Spain + Latin America).
+# Tadá · Spanish · First 100 everyday words. Word choice: wordfreq (CC BY-SA 4.0); hand-filtered to everyday content words
+# (no grammar words like ser/estar/haber), then ordered by wordfreq frequency. tools/build-content.py checks each is in the top 10,000.
+# Glosses, sentences and translations: Claude draft, NEEDS NATIVE REVIEW (Spain + Latin America).
 # word	article	english	note	sentence	sentence_en	pos	es419 (word|sentence override, blank = same)
-sí		yes		Sí, claro.	Yes, of course.	adv
-no		no; not		No, gracias.	No, thanks.	adv
 hola		hello; hi		¡Hola! ¿Qué tal?	Hi! How are you?	phrase
 gracias		thank you		Muchas gracias por todo.	Thank you so much for everything.	phrase
 por favor		please		Un café, por favor.	A coffee, please.	phrase
-bien		well; fine; good		Estoy bien, gracias.	I'm fine, thanks.	adv
-muy		very		Es muy fácil.	It's very easy.	adv
-más		more		Quiero un poco más.	I want a little more.	adv
-también		also; too		Yo también.	Me too.	adv
+perdón		sorry; excuse me		Perdón, ¿dónde está el baño?	Excuse me, where is the bathroom?	phrase
+adiós		goodbye		¡Adiós, hasta mañana!	Bye, see you tomorrow!	phrase
+sí		yes		Sí, claro.	Yes, of course.	adv
+bien		well; fine		Estoy bien, gracias.	I'm fine, thanks.	adv
 ahora		now		Ahora no puedo.	I can't right now.	adv
-siempre		always		Siempre llega tarde.	She's always late.	adv
-nunca		never		Nunca bebo café.	I never drink coffee.	adv
 hoy		today		Hoy hace sol.	It's sunny today.	adv
 mañana		tomorrow	la mañana = the morning	Nos vemos mañana.	See you tomorrow.	adv
 aquí		here		Vivo aquí.	I live here.	adv
-nada		nothing		No pasa nada.	It's no big deal.	pron
-algo		something		¿Quieres algo de beber?	Do you want something to drink?	pron
-todo		everything; all	toda (f)	Todo está bien.	Everything's fine.	pron
-mucho		a lot; much	mucha (f)	Te quiero mucho.	I love you a lot.	adv
-poco		a little; few	poca (f)	Hablo un poco de español.	I speak a little Spanish.	adv
-mejor		better; best		Es mejor así.	It's better this way.	adj
-después		after; later		Te llamo después.	I'll call you later.	adv
-antes		before		Llegué antes que tú.	I got here before you.	adv
+siempre		always		Siempre llega tarde.	She's always late.	adv
+nunca		never		Nunca bebo café.	I never drink coffee.	adv
+mucho		a lot		Te quiero mucho.	I love you a lot.	adv
+cerca		near; nearby		¿Hay un banco cerca?	Is there a bank nearby?	adv
 tarde		late	la tarde = the afternoon	Es tarde, me voy.	It's late, I'm off.	adv
-día	el	day	los días	¡Buenos días!	Good morning!	noun
-año	el	year	los años	Tengo veinte años.	I'm twenty years old.	noun
-semana	la	week	las semanas	Nos vemos la semana que viene.	See you next week.	noun
-hora	la	hour; time	las horas	¿Qué hora es?	What time is it?	noun
-tiempo	el	time; weather	los tiempos	No tengo tiempo.	I don't have time.	noun
-vez	la	time (occasion)	las veces	Otra vez, por favor.	Again, please.	noun
-noche	la	night	las noches	Buenas noches.	Good night.	noun
-vida	la	life	las vidas	¡Así es la vida!	That's life!	noun
-mundo	el	world	los mundos	El mundo es un pañuelo.	It's a small world.	noun
-gente	la	people	singular in Spanish	Hay mucha gente aquí.	There are a lot of people here.	noun
-persona	la	person	las personas	Es una persona muy amable.	She's a very kind person.	noun
-hombre	el	man	los hombres	Ese hombre es mi tío.	That man is my uncle.	noun
-mujer	la	woman; wife	las mujeres	Mi mujer es médica.	My wife is a doctor.	noun
-niño	el	child; boy	la niña = girl	El niño está jugando.	The boy is playing.	noun
-amigo	el	friend	la amiga (f)	Es mi mejor amigo.	He's my best friend.	noun
-familia	la	family	las familias	Mi familia es grande.	My family is big.	noun
-madre	la	mother	las madres	Mi madre vive en Madrid.	My mother lives in Madrid.	noun
-padre	el	father	los padres = parents	Mi padre cocina muy bien.	My dad cooks really well.	noun
-hijo	el	son	la hija = daughter; los hijos = children	Tienen dos hijos.	They have two children.	noun
-casa	la	house; home	las casas	Hoy me quedo en casa.	I'm staying home today.	noun
-trabajo	el	work; job	los trabajos	Voy al trabajo en bus.	I take the bus to work.	noun
-ciudad	la	city	las ciudades	Es una ciudad enorme.	It's a huge city.	noun
-país	el	country	los países	¿De qué país eres?	What country are you from?	noun
-calle	la	street	las calles	Vivo en esta calle.	I live on this street.	noun
-lugar	el	place	los lugares	Es un lugar precioso.	It's a beautiful place.	noun
-agua	el	water	feminine, but takes "el"	¿Me das un vaso de agua?	Can you give me a glass of water?	noun
+día	el	day		¡Buenos días!	Good morning!	noun
+noche	la	night		Buenas noches.	Good night.	noun
+semana	la	week		Nos vemos la semana que viene.	See you next week.	noun
+hora	la	hour; time		¿Qué hora es?	What time is it?	noun
+año	el	year		¡Feliz año nuevo!	Happy New Year!	noun
+casa	la	house; home		Hoy me quedo en casa.	I'm staying home today.	noun
+calle	la	street		Vivo en esta calle.	I live on this street.	noun
+ciudad	la	city		Es una ciudad enorme.	It's a huge city.	noun
+trabajo	el	work; job		Voy al trabajo en bus.	I take the bus to work.	noun
 dinero	el	money		No tengo dinero.	I don't have any money.	noun
-nombre	el	name	los nombres	¿Cuál es tu nombre?	What's your name?	noun
-cosa	la	thing	las cosas	Tengo muchas cosas que hacer.	I have lots of things to do.	noun
-problema	el	problem	masculine, though it ends in -a	No hay problema.	No problem.	noun
-verdad	la	truth	¿verdad? = right?	Es verdad.	It's true.	noun
-amor	el	love	los amores	El amor es ciego.	Love is blind.	noun
-mano	la	hand	feminine, though it ends in -o	Dame la mano.	Give me your hand.	noun
-cabeza	la	head	las cabezas	Me duele la cabeza.	I have a headache.	noun
-ojo	el	eye	los ojos	Tiene los ojos azules.	She has blue eyes.	noun
-libro	el	book	los libros	Este libro es muy bueno.	This book is really good.	noun
-ser		to be (who or what)	soy, eres, es	Soy de Londres.	I'm from London.	verb
-estar		to be (how or where)	estoy, estás, está	¿Dónde estás?	Where are you?	verb
-tener		to have	tengo, tienes, tiene	Tengo hambre.	I'm hungry.	verb
-hacer		to do; to make	hago, haces, hace	¿Qué haces?	What are you doing?	verb
-poder		can; to be able to	puedo, puedes, puede	¿Puedo pasar?	Can I come in?	verb
-decir		to say; to tell	digo, dices, dice	¿Qué dices?	What are you saying?	verb
-ir		to go	voy, vas, va	Voy a la playa.	I'm going to the beach.	verb
-ver		to see; to watch	veo, ves, ve	¿Vemos una película?	Shall we watch a film?	verb	
-dar		to give	doy, das, da	Te doy mi número.	I'll give you my number.	verb
-saber		to know (a fact)	sé, sabes, sabe	No lo sé.	I don't know.	verb
-querer		to want; to love	quiero, quieres, quiere	Quiero un café, por favor.	I'd like a coffee, please.	verb
-llegar		to arrive	llego, llegas, llega	El tren llega a las tres.	The train arrives at three.	verb
-pasar		to happen; to pass	paso, pasas, pasa	¿Qué pasa?	What's going on?	verb
-poner		to put	pongo, pones, pone	Pon la mesa, por favor.	Set the table, please.	verb
-creer		to believe; to think	creo, crees, cree	Creo que sí.	I think so.	verb
-hablar		to speak; to talk	hablo, hablas, habla	¿Hablas inglés?	Do you speak English?	verb
-llevar		to carry; to wear	llevo, llevas, lleva	Llevo una chaqueta roja.	I'm wearing a red jacket.	verb
-dejar		to leave; to let	dejo, dejas, deja	Déjame en paz.	Leave me alone.	verb
-seguir		to follow; to keep going	sigo, sigues, sigue	Sigue recto.	Go straight on.	verb
-encontrar		to find	encuentro, encuentras, encuentra	No encuentro las llaves.	I can't find the keys.	verb
-llamar		to call	llamo, llamas, llama	Te llamo esta noche.	I'll call you tonight.	verb
-venir		to come	vengo, vienes, viene	¿Vienes conmigo?	Are you coming with me?	verb
-pensar		to think	pienso, piensas, piensa	Pienso en ti.	I'm thinking of you.	verb
-salir		to go out; to leave	salgo, sales, sale	Salgo a las ocho.	I leave at eight.	verb
-vivir		to live	vivo, vives, vive	Vivo en el centro.	I live in the centre.	verb
-comer		to eat	como, comes, come	Vamos a comer algo.	Let's eat something.	verb
-beber		to drink	bebo, bebes, bebe	¿Qué quieres beber?	What do you want to drink?	verb
-gustar		to like (to please)	me gusta, te gusta	Me gusta la música.	I like music.	verb
-bueno		good	buena (f)	¡Qué bueno!	How great!	adj
-malo		bad	mala (f)	No es mala idea.	It's not a bad idea.	adj
-grande		big; great		Mi casa no es muy grande.	My house isn't very big.	adj
-pequeño		small	pequeña (f)	Es un pueblo pequeño.	It's a small town.	adj
-nuevo		new	nueva (f)	Tengo un trabajo nuevo.	I have a new job.	adj
-otro		other; another	otra (f)	Otro día, ¿vale?	Another day, OK?	adj	Otro día, ¿sí?|
-mismo		same	misma (f)	Siempre pido lo mismo.	I always order the same thing.	adj
-primero		first	primera (f)	Es mi primera vez aquí.	It's my first time here.	adj
-cerca		near; close		¿Hay un banco cerca?	Is there a bank nearby?	adv
-claro		of course; clear	clara (f)	¡Claro que sí!	Of course!	adv
-importante		important		Es muy importante para mí.	It's very important to me.	adj
-perdón		sorry; excuse me		Perdón, ¿dónde está el baño?	Excuse me, where is the bathroom?	phrase	
+agua	el	water		¿Me das un vaso de agua?	Can you give me a glass of water?	noun
+café	el	coffee		Un café con leche, por favor.	A white coffee, please.	noun
+comida	la	food; lunch		La comida está lista.	Lunch is ready.	noun
+amigo	el	friend	una amiga = a female friend	Es mi mejor amigo.	He's my best friend.	noun
+familia	la	family		Mi familia es grande.	My family is big.	noun
+madre	la	mother		Mi madre vive en Madrid.	My mother lives in Madrid.	noun
+padre	el	father		Mi padre cocina muy bien.	My dad cooks really well.	noun
+hijo	el	son	los hijos = children	Tienen dos hijos.	They have two children.	noun
+niño	el	child; boy	la niña = girl	El niño está jugando.	The boy is playing.	noun
+nombre	el	name		¿Cuál es tu nombre?	What's your name?	noun
+libro	el	book		Este libro es muy bueno.	This book is really good.	noun
+música	la	music		Me gusta la música.	I like music.	noun
+película	la	film; movie		¿Vemos una película?	Shall we watch a film?	noun
+teléfono	el	phone		¿Cuál es tu número de teléfono?	What's your phone number?	noun
+coche	el	car		Mi coche es rojo.	My car is red.	noun	carro|Mi carro es rojo.
+mesa	la	table		La cena está en la mesa.	Dinner's on the table.	noun
+puerta	la	door		Cierra la puerta, por favor.	Close the door, please.	noun
+cama	la	bed		Me voy a la cama.	I'm off to bed.	noun
+baño	el	bathroom		¿Dónde está el baño?	Where's the bathroom?	noun
+playa	la	beach		¿Vamos a la playa?	Shall we go to the beach?	noun
+mar	el	sea		El mar está frío.	The sea is cold.	noun
+sol	el	sun		Hace mucho sol.	It's very sunny.	noun
+tienda	la	shop		La tienda abre a las diez.	The shop opens at ten.	noun
+restaurante	el	restaurant		Conozco un restaurante muy bueno.	I know a really good restaurant.	noun
+tren	el	train		El tren llega a las tres.	The train arrives at three.	noun
+perro	el	dog		El perro duerme en el sofá.	The dog sleeps on the sofa.	noun
+gato	el	cat		Tengo un gato negro.	I have a black cat.	noun
+pan	el	bread		¿Compras pan?	Will you buy some bread?	noun
+leche	la	milk		No queda leche.	There's no milk left.	noun
+cerveza	la	beer		Dos cervezas, por favor.	Two beers, please.	noun
+cena	la	dinner		La cena es a las nueve.	Dinner is at nine.	noun
+ropa	la	clothes		Necesito ropa nueva.	I need new clothes.	noun
+médico	el	doctor	la médica = female doctor	Tengo cita con el médico.	I have a doctor's appointment.	noun
+fiesta	la	party		Hay una fiesta el sábado.	There's a party on Saturday.	noun
+comer		to eat		Vamos a comer algo.	Let's eat something.	verb
+beber		to drink		¿Qué quieres beber?	What do you want to drink?	verb
+hablar		to speak; to talk		¿Hablas inglés?	Do you speak English?	verb
+querer		to want; to love		Quiero un café, por favor.	I'd like a coffee, please.	verb
+tener		to have		Tengo hambre.	I'm hungry.	verb
+ir		to go		Voy a la playa.	I'm going to the beach.	verb
+venir		to come		¿Vienes conmigo?	Are you coming with me?	verb
+ver		to see; to watch		¿Ves el mar?	Can you see the sea?	verb
+saber		to know (a fact)		No lo sé.	I don't know.	verb
+llamar		to call		Te llamo esta noche.	I'll call you tonight.	verb
+vivir		to live		Vivo en el centro.	I live in the centre.	verb
+trabajar		to work		Trabajo en una oficina.	I work in an office.	verb
+comprar		to buy		Voy a comprar fruta.	I'm going to buy some fruit.	verb
+pagar		to pay		¿Puedo pagar con tarjeta?	Can I pay by card?	verb
+dormir		to sleep		Hoy quiero dormir mucho.	I want to sleep a lot today.	verb
+esperar		to wait; to hope		Te espero aquí.	I'll wait for you here.	verb
+ayudar		to help		¿Me puedes ayudar?	Can you help me?	verb
+buscar		to look for		Busco la estación.	I'm looking for the station.	verb
+abrir		to open		¿Abres la ventana?	Will you open the window?	verb
+entender		to understand		No entiendo.	I don't understand.	verb
+necesitar		to need		Necesito un taxi.	I need a taxi.	verb
+leer		to read		Me gusta leer en la cama.	I like reading in bed.	verb
+cocinar		to cook		¿Quién cocina hoy?	Who's cooking today?	verb
+jugar		to play		Los niños juegan en el parque.	The kids are playing in the park.	verb
+bueno		good		¡Qué bueno!	How great!	adj
+malo		bad		No es mala idea.	It's not a bad idea.	adj
+grande		big		Mi casa no es muy grande.	My house isn't very big.	adj
+pequeño		small		Es un pueblo pequeño.	It's a small town.	adj
+nuevo		new		Tengo un trabajo nuevo.	I have a new job.	adj
+bonito		pretty; nice		¡Qué día tan bonito!	What a lovely day!	adj
+feliz		happy		¡Feliz cumpleaños!	Happy birthday!	adj
+caro		expensive		Este hotel es muy caro.	This hotel is really expensive.	adj
+barato		cheap		El menú del día es barato.	The set lunch is cheap.	adj
+cansado		tired		Estoy muy cansado.	I'm really tired.	adj
+frío		cold		Hace frío hoy.	It's cold today.	adj
+caliente		hot (to the touch)		Cuidado, está caliente.	Careful, it's hot.	adj
+fácil		easy		Es muy fácil.	It's very easy.	adj
+rico		tasty; rich		¡Qué rico!	Delicious!	adj
+abierto		open		¿Está abierto el museo?	Is the museum open?	adj
+fruta	la	fruit		Como mucha fruta.	I eat a lot of fruit.	noun	

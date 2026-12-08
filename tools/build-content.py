@@ -1,7 +1,7 @@
 """Builds data/<lang>.js from content/<lang>.tsv. Adds wordfreq rank and audio clip mapping.
 Run: python3 tools/build-content.py  (needs: pip install wordfreq)"""
 import json, os, re, shutil, unicodedata
-from wordfreq import zipf_frequency
+from wordfreq import zipf_frequency, top_n_list
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROTO = {  # feel-prototype word order (index = clip number)
  'es': 'agua casa comer perro hoy calle bonito tiempo hablar mañana siempre libro pequeño noche querer trabajo ahora ciudad saber playa'.split(),
@@ -17,15 +17,20 @@ if os.path.exists(p):
     json.dump(ll, open(os.path.join(ROOT, 'content', 'll-credits.json'), 'w'), ensure_ascii=False, indent=1)
 else:
     ll = json.load(open(os.path.join(ROOT, 'content', 'll-credits.json')))
+TOP = 10000
 for lang in ['es', 'de']:
     rows = []
+    ranks = {w: i + 1 for i, w in enumerate(top_n_list(lang, TOP))}
     for line in open(os.path.join(ROOT, 'content', f'{lang}.tsv'), encoding='utf-8'):
         if line.startswith('#') or not line.strip(): continue
         f = line.rstrip('\n').split('\t') + [''] * 8
         word, art, en, note, sen, sen_en, pos, o419 = f[:8]
         z = zipf_frequency(word, lang)
+        toks = [x.lower().replace('ß', 'ss') for x in word.split()]
+        wf = max(ranks.get(x, 10**9) for x in toks)
+        assert wf <= TOP, f'{lang}: {word} is not in the wordfreq top {TOP}'
         r = {'id': slug(word) if lang == 'es' else slug(word) + ('-n' if pos == 'noun' and slug(word) in ('morgen',) else ''),
-             'w': word, 'a': art, 'en': en, 'n': note, 's': sen, 'se': sen_en, 'pos': pos, 'z': round(z, 2)}
+             'w': word, 'a': art, 'en': en, 'n': note, 's': sen, 'se': sen_en, 'pos': pos, 'z': round(z, 2), 'wf': wf}
         if o419:
             ow, os_ = (o419.split('|') + [''])[:2]
             r['v419'] = {k: v for k, v in (('w', ow), ('s', os_)) if v}
@@ -48,7 +53,17 @@ for lang in ['es', 'de']:
                     r['au'].setdefault(v, {})['tts'] = 1
         if not r['au']: del r['au']
         rows.append(r)
+    # Order: most frequent first within each kind of word, then woven together so every round
+    # mixes things, actions, greetings and describing words (pure frequency front-loads adverbs).
     rows.sort(key=lambda r: -r['z'])
+    buckets = {k: [r for r in rows if r['pos'] == k] for k in ('noun', 'verb', 'phrase', 'adj', 'adv', 'pron')}
+    weave, pattern = [], ['phrase', 'noun', 'verb', 'noun', 'adj', 'noun', 'verb', 'adv']
+    while any(buckets.values()):
+        for k in pattern:
+            if buckets[k]: weave.append(buckets[k].pop(0))
+        for k in buckets:  # anything outside the pattern
+            if k not in pattern and buckets[k]: weave.append(buckets[k].pop(0))
+    rows = weave
     for i, r in enumerate(rows): r['rank'] = i + 1
     ids = [r['id'] for r in rows]; assert len(ids) == len(set(ids)), 'duplicate ids'
     data = {'lang': lang, 'lists': [{'id': 'first100', 'name': 'First 100', 'words': rows}],

@@ -6,7 +6,7 @@ import { fx, say, canSay, clipFor, CAN_VIBRATE, IS_IOS, unlockAudio } from './me
 import { $, $$, esc, icon, flag, toast, openSheet, closeSheet, sheetOpen, RM, vbadge, VWORD } from './ui.js';
 import { WORDMARK } from './wordmark.js';
 
-const APP_VERSION = '0.1.0';
+const APP_VERSION = '0.2.0';
 const app = $('#app');
 const screen = id => { let s = $('#' + id); if (!s) { s = document.createElement('section'); s.id = id; s.className = 'screen'; s.hidden = true; app.insertBefore(s, $('#toast')); } return s; };
 function show(id, html, { cls = '', focus = true } = {}) {
@@ -261,7 +261,7 @@ function settings() {
       <div class="panel">
         <div class="row"><span class="grow t-body" id="snd">Sounds</span><button class="toggle" role="switch" aria-checked="${st.sound}" aria-labelledby="snd" data-t="sound"></button></div>
         ${CAN_VIBRATE ? `<div class="row"><span class="grow t-body" id="vib">Vibration</span><button class="toggle" role="switch" aria-checked="${st.vibration}" aria-labelledby="vib" data-t="vibration"></button></div>` : ''}
-        <button class="row" data-hints><span class="grow t-body">Replay swipe hints</span>${icon('chev')}</button>
+        <button class="row" data-hints><span class="grow t-body">Show how it works again</span>${icon('chev')}</button>
       </div>
       <p class="section-h">Learning</p>
       <div class="panel">
@@ -284,7 +284,7 @@ function settings() {
     if (e.target.closest('[data-back]')) return go('me');
     const n = e.target.closest('[data-new]'); if (n) { st.newPerDay = +n.dataset.new; save(); $$('[data-new]', s).forEach(b => b.setAttribute('aria-checked', b === n)); return fx('tap'); }
     const t = e.target.closest('[data-t]'); if (t) { st[t.dataset.t] = !st[t.dataset.t]; save(); t.setAttribute('aria-checked', st[t.dataset.t]); return fx('tap'); }
-    if (e.target.closest('[data-hints]')) { S.hintsLeft = 3; save(); return toast('Hints will show on your next 3 cards'); }
+    if (e.target.closest('[data-hints]')) { S.hintsLeft = 3; S.introSeen = false; save(); return toast('You’ll see how it works on your next round'); }
     if (e.target.closest('[data-variant]')) return pickVariant('es', 'settings');
     if (e.target.closest('[data-flags]')) return flagsSheet();
     if (e.target.closest('[data-save]')) return saveBackup();

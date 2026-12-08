@@ -6,6 +6,22 @@ When you release: add an entry here, bump `VERSION` in `sw.js` and `APP_VERSION`
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
+Changes from the first tester feedback.
+
+### Changed
+- Flip is now a 3D turn of the card only. The card's back carries the colour and the language's accent pattern; the screen no longer floods. (Design-system log updated: replaces Color Flood flip and Motion A flood.)
+- Starter decks rebuilt from everyday words: grammar words (ser, estar, sein, werden and similar) and verb-conjugation notes are gone. Words are still chosen and ranked with wordfreq (the build checks each is in its top 10,000) and woven so a round mixes things, actions, greetings and describing words.
+- Spanish (Latin America) gets its own words where they differ, starting with carro for coche.
+- The example sentence is plain text. Word and sentence audio now sit in two small buttons ("Word", "Sentence"), so swiping over the sentence no longer plays it.
+- Swipes can start anywhere on the card, including on the audio buttons; a tap on a button stays a tap.
+- Settings: "Replay swipe hints" is now "Show how it works again".
+
+### Added
+- One-time "How it works" card before the very first card: tap to flip, swipe right / up / left, or use the buttons.
+- Idle help: if a card sits unflipped for 5 seconds it gives a small wiggle and "Tap to flip" pulses; if the answer sits for 6 seconds the swipe hints appear.
+
 ## [0.1.0] - 2026-12-08
 
 First playable build.
