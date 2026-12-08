@@ -32,7 +32,7 @@ export function startRound({ kind = 'round', onExit }) {
     </header>
     <div class="deck"></div>
     <div class="actions${S.rounds >= 3 ? ' icons' : ''}" role="group" aria-label="How did you do?">
-      ${['l', 'u', 'r'].map(v => `<button class="act" data-v="${v}" disabled aria-keyshortcuts="${{ l: 'ArrowLeft', u: 'ArrowUp', r: 'ArrowRight' }[v]}">${vbadge(v)}<span class="lbl">${VWORD[v]}</span></button>`).join('')}
+      ${['l', 'u', 'r'].map(v => `<button class="act" data-v="${v}" disabled aria-keyshortcuts="${{ l: 'ArrowLeft', u: 'ArrowUp', r: 'ArrowRight' }[v]}">${icon({ l: 'x', u: 'wave', r: 'check' }[v], 'vi')}<span class="lbl">${VWORD[v]}</span></button>`).join('')}
     </div>
     <p class="keys t-caption" aria-hidden="true">Space flips · ← missed · ↑ barely · → got it · S hear it · Esc ends</p>
     <p class="sr" aria-live="polite" data-live></p>`;
@@ -47,18 +47,20 @@ function stopRound() { document.removeEventListener('keydown', onKey); stopSpeec
 function cardHTML(c, peek) {
   const w = view(wordById(c.id)), lang = S.active, langName = LANGS[lang].name;
   const recall = c.dir === 'c', onCobalt = c.color === 'cobalt';
-  const tag = c.again ? `<span class="badge ctag again">Again</span>` : c.isNew ? `<span class="badge ctag new">New · have a guess</span>` : '';
+  const tag = c.again ? `<span class="badge ctag again">Again</span>` : c.isNew ? `<span class="badge ctag new">New · take a guess</span>` : '';
   const art = w.a ? `${esc(w.a)} ` : '';
   const front = recall
     ? `<p class="t-label soft">Say it in ${langName}</p><p class="word">${esc(w.en)}</p>`
     : `<p class="word" lang="${lang}" translate="no">${art}${esc(w.w)}</p>`;
   const sayW = canSay(w, 'w'), sayS = canSay(w, 's'), clip = clipFor(w);
+  const spk = kind => (kind === 'w' ? sayW : sayS) ? `<button class="spk" data-say="${kind}" aria-label="Play the ${kind === 'w' ? 'word' : 'sentence'}"${kind === 'w' ? ' aria-keyshortcuts="S"' : ''}>${icon('speaker')}</button>` : '';
   const back = `
-    ${recall ? `<p class="word" lang="${lang}" translate="no">${art}${esc(w.w)}</p><p class="t-label">${esc(w.en)}</p>` : `<p class="word">${esc(w.en)}</p><p class="t-label" lang="${lang}" translate="no">${art}${esc(w.w)}</p>`}
+    ${recall
+      ? `<p class="tw"><span class="word" lang="${lang}" translate="no">${art}${esc(w.w)}</span>${spk('w')}</p><p class="t-label">${esc(w.en)}</p>`
+      : `<p class="word">${esc(w.en)}</p><p class="tw"><span class="t-label" lang="${lang}" translate="no">${art}${esc(w.w)}</span>${spk('w')}</p>`}
     ${w.n ? `<p class="t-label" style="opacity:.75" lang="${lang}" translate="no">${esc(w.n)}</p>` : ''}
-    ${sayW || sayS ? `<div class="hears">${sayW ? `<button class="hear" data-say="w" aria-keyshortcuts="S">${icon('speaker')}Word</button>` : ''}${sayS ? `<button class="hear" data-say="s" aria-label="Play the sentence">${icon('speaker')}Sentence</button>` : ''}</div>` : ''}
     ${clip ? `<p class="t-caption cred">Voice: ${esc(clip.credit[0])}, ${esc(clip.credit[1])} · ${esc(clip.credit[2])} · Lingua Libre</p>` : ''}
-    <p class="sent t-body"><span class="es" lang="${lang}" translate="no">${esc(w.s)}</span><span class="en">${esc(w.se)}</span></p>`;
+    <div class="sent"><p class="tw"><span class="es t-body" lang="${lang}" translate="no">${esc(w.s)}</span>${spk('s')}</p><p class="en">${esc(w.se)}</p></div>`;
   return `<div class="card${peek ? ' peek' : ''}${onCobalt ? ' on-cobalt' : ''}" data-id="${esc(c.id)}" data-color="${c.color}" ${peek ? 'aria-hidden="true"' : ''}>
     <div class="flipper">
       <div class="face front" role="button" tabindex="${peek ? -1 : 0}" aria-label="${recall ? 'Say it in ' + langName + ': ' + esc(w.en) : esc(w.a + ' ' + w.w)}. Tap to flip">${tag}${front}<p class="tapme t-label soft" aria-hidden="true">Tap to flip</p></div>
@@ -101,7 +103,7 @@ function flip() {
   setTimeout(() => {
     if (!R.cur) return;
     setActs(true);
-    const back = $('.back', R.cur); if (back && R.scr.contains(document.activeElement)) ($('.hear', back) || $('.act[data-v="r"]', R.scr)).focus({ preventScroll: true });
+    const back = $('.back', R.cur); if (back && R.scr.contains(document.activeElement)) ($('.spk', back) || $('.act[data-v="r"]', R.scr)).focus({ preventScroll: true });
     if (S.hintsLeft > 0) { S.hintsLeft--; save(); showHints(1800); }
     idle(IDLE_BACK, () => showHints(2400));
   }, RM() ? 200 : FLIP_MS * .6);
@@ -124,11 +126,11 @@ function intro() {
   R.introOpen = true;
   const d = document.createElement('div'); d.className = 'intro'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'intro-h');
   d.innerHTML = `<div class="intro-card">
-    <h2 class="t-title" id="intro-h">How it works</h2>
+    <h2 class="t-title" id="intro-h">Here’s the trick</h2>
     <ol class="intro-steps">
-      <li><span class="step">1</span><span><b>Tap the card</b> to flip it and see the answer.</span></li>
-      <li><span class="step">2</span><span><b>Swipe</b> to say how you did: right if you knew it, up if you barely did, left if you missed.</span></li>
-      <li><span class="step">3</span><span>Prefer buttons? <b>Missed, Barely and Got it</b> sit at the bottom.</span></li>
+      <li><span class="step">1</span><span><b>Tap the card</b> to flip it.</span></li>
+      <li><span class="step">2</span><span><b>Swipe</b> right if you knew it, up if it was close, left if it slipped away.</span></li>
+      <li><span class="step">3</span><span>Not a swiper? <b>The buttons below</b> do the same.</span></li>
     </ol>
     <button class="btn btn-ink" data-intro-go>Let’s play</button>
   </div>`;
@@ -222,7 +224,7 @@ function onKey(e) {
   if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); if (!flipped()) centreFlip(); return; }
   const m = { ArrowRight: 'r', ArrowLeft: 'l', ArrowUp: 'u' }[e.key];
   if (m) { e.preventDefault(); if (flipped()) commit(m); else centreFlip(); return; }
-  if ((e.key === 's' || e.key === 'S') && flipped()) { const b = $('.hear', R.cur); if (b) b.click(); }
+  if ((e.key === 's' || e.key === 'S') && flipped()) { const b = $('.spk[data-say="w"]', R.cur); if (b) b.click(); }
 }
 
 function quit() {
@@ -239,12 +241,12 @@ function end(early) {
   const strongW = R.strong.map(id => view(wordById(id)));
   const name = w => (w.a ? w.a + ' ' : '') + w.w;
   let title, lead, chips = [], gold = false;
-  if (early) { title = `${R.firsts.length} ${R.firsts.length === 1 ? 'card' : 'cards'}, nicely done`; lead = 'Everything you answered is saved.'; }
+  if (early) { title = `${R.firsts.length} ${R.firsts.length === 1 ? 'card' : 'cards'}, nicely done`; lead = 'Every answer is saved.'; }
   else if (strongW.length) { title = 'Tadá!'; gold = true; chips = strongW.map(name); lead = `${strongW.length} ${strongW.length === 1 ? 'word' : 'words'} turned strong`; }
   else {
     title = 'Good round';
     const close = [...new Map(R.firsts.filter(f => f.v !== 'l').map(f => [f.id, f])).values()].slice(0, 6).map(f => name(view(wordById(f.id))));
-    chips = close; lead = close.length ? 'These are getting close:' : 'These words will be back soon.';
+    chips = close; lead = close.length ? 'Almost yours:' : 'These words will be back soon.';
   }
   let scr = $('#end');
   if (!scr) { scr = document.createElement('section'); scr.id = 'end'; $('#app').insertBefore(scr, $('#toast')); }

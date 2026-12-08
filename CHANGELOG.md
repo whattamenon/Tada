@@ -6,6 +6,16 @@ When you release: add an entry here, bump `VERSION` in `sw.js` and `APP_VERSION`
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-08
+
+Second round of tester feedback.
+
+### Changed
+- Audio: a plain speaker icon now sits right next to the word and next to the example sentence, on the card and in the word sheet. The "Hear it" / "Word" / "Sentence" pills and "Tap the sentence to hear it" are gone.
+- Missed / Barely / Got it buttons redesigned: solid ink keys with a bold icon in the verdict colour and an Unbounded label, replacing the white pills with coloured dots. Icon-only mode uses the same keys as round buttons. (Design-system log updated.)
+- Copy pass across the app (playful-magician voice, shorter, consistent terms): "Here's the trick" intro, "New · take a guess", "Almost yours:" on the end screen, "Every answer is saved", "Shake up · 10 cards", "Skip 3 words ahead" in placement, clearer empty states in Words, "Sound and feel" in Settings, variant descriptions without grammar terms, and a paused-words hint that says how to turn them back on.
+- Words tab uses one set of labels: New, Learning, Strong.
+
 ## [0.2.0] - 2026-12-08
 
 Changes from the first tester feedback.

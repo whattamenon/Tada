@@ -6,7 +6,7 @@ import { fx, say, canSay, clipFor, CAN_VIBRATE, IS_IOS, unlockAudio } from './me
 import { $, $$, esc, icon, flag, toast, openSheet, closeSheet, sheetOpen, RM, vbadge, VWORD } from './ui.js';
 import { WORDMARK } from './wordmark.js';
 
-const APP_VERSION = '0.2.0';
+const APP_VERSION = '0.3.0';
 const app = $('#app');
 const screen = id => { let s = $('#' + id); if (!s) { s = document.createElement('section'); s.id = id; s.className = 'screen'; s.hidden = true; app.insertBefore(s, $('#toast')); } return s; };
 function show(id, html, { cls = '', focus = true } = {}) {
@@ -45,8 +45,8 @@ function pickLanguage(adding) {
   const s = show('lang', `
     ${adding ? `<div class="topbar"><button class="icon-btn" data-back aria-label="Back">${icon('back')}</button></div>` : ''}
     <div class="onb-h"${adding ? ' style="padding-top:0"' : ''}><h1 class="t-title">${adding ? 'Add a language' : 'What are we learning?'}</h1></div>
-    <div class="scroll stack">${langs.map(l => `<button class="tile" data-l="${l}">${flag(l === 'es' ? 'es' : 'de')}<span class="txt"><b>${langLabel(l)}</b><small>${l === 'es' ? 'Spain or Latin America next' : 'Germany'}</small></span>${icon('chev')}</button>`).join('')}</div>
-    <p class="onb-foot">Add more later. No pressure.</p>`);
+    <div class="scroll stack">${langs.map(l => `<button class="tile" data-l="${l}">${flag(l === 'es' ? 'es' : 'de')}<span class="txt"><b>${langLabel(l)}</b><small>${l === 'es' ? 'Spain or Latin America' : 'Germany'}</small></span>${icon('chev')}</button>`).join('')}</div>
+    <p class="onb-foot">You can add another one any time.</p>`);
   s.onclick = e => {
     if (e.target.closest('[data-back]')) return route();
     const b = e.target.closest('[data-l]'); if (!b) return;
@@ -95,7 +95,7 @@ function afterRound(res, firstRun) {
 function milestone(n, next) {
   const s = show('milestone', `
     <div class="welcome" style="flex:1;display:flex;flex-direction:column;background:var(--sun)">
-      <div class="hero"><p class="t-number">${n}</p><h1 class="t-display">words you can say. Tadá!</h1><p class="t-body">Every one of them recalled on two different days.</p></div>
+      <div class="hero"><p class="t-number">${n}</p><h1 class="t-display">words you can say. Tadá!</h1><p class="t-body">Each one said right on two different days.</p></div>
       <div class="foot"><button class="btn btn-ink" data-go>Keep going</button></div>
     </div>`);
   fx('end');
@@ -105,15 +105,15 @@ function placement() {
   const cand = list().words.filter(w => !ws(w.id)).slice(0, 24).map(view);
   const picked = new Set();
   const s = show('place', `
-    <div class="onb-h"><h1 class="t-title">Know some already?</h1><p class="t-body soft" style="margin-top:8px">Tap the words you know. They skip ahead to a quick “say it” check.</p></div>
+    <div class="onb-h"><h1 class="t-title">Know some already?</h1><p class="t-body soft" style="margin-top:8px">Tap any you know. They skip ahead to a quick “say it” check.</p></div>
     <div class="scroll"><div class="pick-grid" role="group" aria-label="Words you know">${cand.map(w => `<button aria-pressed="false" data-id="${esc(w.id)}" lang="${S.active}" translate="no">${esc((w.a ? w.a + ' ' : '') + w.w)}</button>`).join('')}</div></div>
-    <div class="foot" style="padding:16px 24px 24px;display:flex;flex-direction:column;gap:16px"><button class="btn btn-ink" data-done disabled>Pick the ones you know</button><button class="btn btn-ghost" data-skip>Not now</button></div>`);
+    <div class="foot" style="padding:16px 24px 24px;display:flex;flex-direction:column;gap:16px"><button class="btn btn-ink" data-done disabled>Tap the words you know</button><button class="btn btn-ghost" data-skip>Not now</button></div>`);
   const btn = $('[data-done]', s);
   s.onclick = e => {
     const b = e.target.closest('[data-id]');
     if (b) {
       const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); on ? picked.add(b.dataset.id) : picked.delete(b.dataset.id); fx('tap');
-      btn.disabled = !picked.size; btn.textContent = picked.size ? `I know ${picked.size} ${picked.size === 1 ? 'word' : 'words'}` : 'Pick the ones you know';
+      btn.disabled = !picked.size; btn.textContent = picked.size ? `Skip ${picked.size} ${picked.size === 1 ? 'word' : 'words'} ahead` : 'Tap the words you know';
       return;
     }
     if (e.target.closest('[data-done]')) { picked.forEach(markKnown); S.placementDone = true; save(); toast(`${picked.size} ${picked.size === 1 ? 'word' : 'words'} moved ahead`); go('play'); }
@@ -129,7 +129,7 @@ const chip = () => { const v = L().variant; return `<button class="chip press" d
 function playTab() {
   const p = playState();
   let h, meta, btn;
-  if (p.caughtUp) { h = 'All caught up'; meta = p.paused ? 'New words are paused.' : 'Today’s new words are in. Shake up your 10 wobbliest?'; btn = p.seen ? `<button class="btn btn-play" data-drill>Drill · 10 cards</button>` : ''; }
+  if (p.caughtUp) { h = 'All caught up'; meta = p.paused ? 'New words are paused. Turn them back on in Settings.' : 'Today’s new words are in. Shake up your 10 wobbliest?'; btn = p.seen ? `<button class="btn btn-play" data-drill>Shake up · 10 cards</button>` : ''; }
   else { h = p.seen ? 'Ready when you are' : 'Your first round'; meta = [p.due && `${p.due} to refresh`, p.fresh && `${p.fresh} new`].filter(Boolean).join(' · ') || 'A mix of your words'; btn = `<button class="btn btn-play" data-play>Play · 20 cards</button>`; }
   const l = list(), strong = l.words.filter(w => status(w.id) === 'strong').length;
   const s = show('play', `
@@ -158,7 +158,7 @@ function langSheet() {
   });
 }
 
-const STATUS = { strong: ['Strong', 'strong'], recognised: ['Recognised', ''], learning: ['Learning', ''], new: ['New', 'new'] };
+const STATUS = { strong: ['Strong', 'strong'], recognised: ['Learning', ''], learning: ['Learning', ''], new: ['New', 'new'] };
 let wordsFilter = 'all', wordsQuery = '';
 function wordsTab() {
   const l = list();
@@ -184,7 +184,7 @@ function wordsTab() {
       return !q || norm(w.w).includes(q) || norm(w.en).includes(q);
     });
     $('[data-list]', s).innerHTML = rows.length ? rows.map(w => { const st = status(w.id), h = ws(w.id) && ws(w.id).hidden; return `<button class="row" data-id="${esc(w.id)}"><span class="grow"><span class="t-body" lang="${S.active}" translate="no" style="font-weight:600">${esc((w.a ? w.a + ' ' : '') + w.w)}</span><span class="t-label soft" style="font-weight:400">${esc(w.en)}</span></span><span class="badge ${STATUS[st][1]}">${h ? 'Hidden' : STATUS[st][0]}</span></button>`; }).join('')
-      : `<p class="t-body soft" style="padding:16px">${q ? 'No match. Check the spelling, or try English.' : 'Nothing here yet.'}</p>`;
+      : `<p class="t-body soft" style="padding:16px">${q ? 'No match. Check the spelling, or try English.' : wordsFilter === 'strong' ? 'No strong words yet. Say a word right on two different days and it lands here.' : 'Nothing here yet. Play a round to fill this up.'}</p>`;
   };
   draw();
   $('input', s).addEventListener('input', e => { wordsQuery = e.target.value; draw(); });
@@ -196,11 +196,11 @@ function wordsTab() {
 function wordSheet(id, onChange) {
   const w = view(wordById(id)), st = ws(id) || {}, lang = S.active, clip = clipFor(w);
   const hist = (st.hist || []).map(v => `<span title="${VWORD[v]}">${vbadge(v)}<span class="sr">${VWORD[v]}</span></span>`).join('');
-  openSheet((w.a ? w.a + ' ' : '') + w.w, `
+  const spk = kind => canSay(w, kind) ? `<button class="spk on-panel" data-say="${kind}" aria-label="Play the ${kind === 'w' ? 'word' : 'sentence'}">${icon('speaker')}</button>` : '';
+  openSheet(w.en, `
     <div class="stack">
-      <div class="stack-8"><p class="t-title">${esc(w.en)}</p>${w.n ? `<p class="t-label soft" lang="${lang}" translate="no">${esc(w.n)}</p>` : ''}<p><span class="badge ${STATUS[status(id)][1]}">${STATUS[status(id)][0]}</span></p></div>
-      ${canSay(w, 'w') ? `<div><button class="hear" style="margin:0" data-say="w">${icon('speaker')}Hear it</button>${clip ? `<p class="t-caption soft" style="margin-top:8px">Voice: ${esc(clip.credit[0])}, ${esc(clip.credit[1])} · ${esc(clip.credit[2])} · Lingua Libre</p>` : ''}</div>` : ''}
-      <button class="sent t-body" style="text-align:left;margin:0;padding:12px 16px;background:var(--panel);max-width:none" data-say="s" ${canSay(w, 's') ? '' : 'disabled'}><span class="es" lang="${lang}" translate="no" style="font-weight:600">${esc(w.s)}</span><span class="en">${esc(w.se)}</span></button>
+      <div class="stack-8"><p class="tw" style="justify-content:flex-start"><span class="t-title" lang="${lang}" translate="no">${esc((w.a ? w.a + ' ' : '') + w.w)}</span>${spk('w')}</p>${w.n ? `<p class="t-label soft" lang="${lang}" translate="no">${esc(w.n)}</p>` : ''}<p><span class="badge ${STATUS[status(id)][1]}">${STATUS[status(id)][0]}</span></p>${clip ? `<p class="t-caption soft">Voice: ${esc(clip.credit[0])}, ${esc(clip.credit[1])} · ${esc(clip.credit[2])} · Lingua Libre</p>` : ''}</div>
+      <div class="panel" style="padding:12px 16px"><p class="tw" style="justify-content:flex-start"><span class="t-body" lang="${lang}" translate="no" style="font-weight:600">${esc(w.s)}</span>${spk('s')}</p><p class="t-label soft" style="font-weight:400">${esc(w.se)}</p></div>
       ${hist ? `<div class="stack-8"><p class="t-label soft">Last answers</p><div style="display:flex;gap:8px">${hist}</div></div>` : ''}
       <div class="panel">
         ${status(id) !== 'strong' ? `<button class="row" data-know><span class="grow t-body">I already know this</span>${icon('chev')}</button>` : ''}
@@ -211,7 +211,7 @@ function wordSheet(id, onChange) {
     </div>`, sh => {
     sh.onclick = e => {
       const b = e.target.closest('[data-say]'); if (b && !b.disabled) return say(w, b.dataset.say, b);
-      if (e.target.closest('[data-know]')) { markKnown(id); closeSheet(); toast('It comes back as a “say it” card'); onChange(); }
+      if (e.target.closest('[data-know]')) { markKnown(id); closeSheet(); toast('Next time it’s a quick “say it” check'); onChange(); }
       if (e.target.closest('[data-hide]')) { hideWord(id, !st.hidden); closeSheet(); toast(st.hidden ? 'Back in your rounds' : 'Hidden from your rounds'); onChange(); }
       if (e.target.closest('[data-flag]')) flagSheet(id, w);
     };
@@ -222,9 +222,9 @@ function flagSheet(id, w) {
     <p class="t-body">What looks wrong with <b lang="${S.active}" translate="no">${esc(w.w)}</b>?</p>
     <label class="sr" for="flagnote">Describe the mistake</label>
     <textarea id="flagnote" data-autofocus rows="4" style="width:100%;border:0;border-radius:16px;padding:12px 16px;background:var(--panel);font:400 16px/24px var(--font-text);resize:vertical" name="note" placeholder="For example: the plural is wrong…"></textarea>
-    <button class="btn btn-ink" type="submit">Save flag</button>
+    <button class="btn btn-ink" type="submit">Save</button>
     <p class="t-caption soft">Saved on this device and in your backups. Find it in Settings, Flagged words.</p></form>`, sh => {
-    $('[data-form]', sh).onsubmit = e => { e.preventDefault(); flagWord(id, $('textarea', sh).value.trim()); closeSheet(); toast('Flag saved. Thank you!'); };
+    $('[data-form]', sh).onsubmit = e => { e.preventDefault(); flagWord(id, $('textarea', sh).value.trim()); closeSheet(); toast('Saved. Thanks for the sharp eye!'); };
     $('textarea', sh).addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('[data-form]', sh).requestSubmit(); });
   });
 }
@@ -257,7 +257,7 @@ function settings() {
     <div class="scroll">
       <p class="section-h" id="nw">New words a day</p>
       <div class="seg" role="radiogroup" aria-labelledby="nw">${[[5, '5'], [10, '10'], [15, '15'], [20, '20'], [0, 'Pause']].map(([v, t]) => `<button role="radio" aria-checked="${st.newPerDay === v}" data-new="${v}">${t}</button>`).join('')}</div>
-      <p class="section-h">Feel</p>
+      <p class="section-h">Sound and feel</p>
       <div class="panel">
         <div class="row"><span class="grow t-body" id="snd">Sounds</span><button class="toggle" role="switch" aria-checked="${st.sound}" aria-labelledby="snd" data-t="sound"></button></div>
         ${CAN_VIBRATE ? `<div class="row"><span class="grow t-body" id="vib">Vibration</span><button class="toggle" role="switch" aria-checked="${st.vibration}" aria-labelledby="vib" data-t="vibration"></button></div>` : ''}

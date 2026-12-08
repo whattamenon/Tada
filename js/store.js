@@ -8,8 +8,8 @@ export const LANGS = {
   de: { name: 'German', variants: ['de'], pattern: 'umlaut' },
 };
 export const VARIANTS = {
-  'es-ES': { lang: 'es', name: 'Spain', full: 'Spanish (Spain)', sub: 'vosotros, Spain accent', flag: 'es', code: 'ES', dir: 'es', tags: ['es-ES', 'es'] },
-  'es-419': { lang: 'es', name: 'Latin America', full: 'Spanish (Latin America)', sub: 'ustedes, Latin American accent', flag: 'mx', code: 'ES', dir: 'es-419', tags: ['es-MX', 'es-US', 'es-419', 'es-CO', 'es-AR', 'es'] },
+  'es-ES': { lang: 'es', name: 'Spain', full: 'Spanish (Spain)', sub: 'Spain’s accent and words', flag: 'es', code: 'ES', dir: 'es', tags: ['es-ES', 'es'] },
+  'es-419': { lang: 'es', name: 'Latin America', full: 'Spanish (Latin America)', sub: 'Latin American accent and words', flag: 'mx', code: 'ES', dir: 'es-419', tags: ['es-MX', 'es-US', 'es-419', 'es-CO', 'es-AR', 'es'] },
   de: { lang: 'de', name: 'Germany', full: 'German', sub: 'Germany', flag: 'de', code: 'DE', dir: 'de', tags: ['de-DE', 'de'] },
 };
 
