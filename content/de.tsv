@@ -1,0 +1,103 @@
+# Tadá · German · First 100. Word choice: wordfreq (CC BY-SA 4.0) top German words, content words kept (ß restored; wordfreq folds it to ss).
+# Glosses, plurals, sentences and translations: Claude draft, NEEDS NATIVE REVIEW. Plurals to be checked against Wiktionary.
+# word	article	english	note	sentence	sentence_en	pos
+ja		yes		Ja, gerne!	Yes, I'd love to!	adv
+nein		no		Nein, danke.	No, thanks.	adv
+danke		thank you		Danke schön!	Thank you very much!	phrase
+bitte		please; you're welcome		Ein Wasser, bitte.	A water, please.	phrase
+hallo		hello; hi		Hallo, wie geht's?	Hi, how are you?	phrase
+gut		good; well		Mir geht es gut.	I'm doing well.	adj
+sehr		very		Das ist sehr nett.	That's very kind.	adv
+immer		always		Er kommt immer zu spät.	He's always late.	adv
+jetzt		now		Jetzt nicht.	Not now.	adv
+heute		today		Heute ist es kalt.	It's cold today.	adv
+morgen		tomorrow	der Morgen = the morning	Bis morgen!	See you tomorrow!	adv
+hier		here		Ich wohne hier.	I live here.	adv
+dort		there		Dort ist der Bahnhof.	The station is over there.	adv
+nie		never		Ich trinke nie Kaffee.	I never drink coffee.	adv
+oft		often		Wir gehen oft ins Kino.	We often go to the cinema.	adv
+schon		already		Ich bin schon da.	I'm already here.	adv
+noch		still; yet		Ich habe noch Zeit.	I still have time.	adv
+wieder		again		Bis bald wieder!	See you again soon!	adv
+auch		also; too		Ich auch.	Me too.	adv
+nur		only; just		Nur einen Moment.	Just a moment.	adv
+viel		a lot; much		Vielen Dank!	Thanks a lot!	adv
+nichts		nothing		Ich weiß nichts.	I don't know anything.	pron
+etwas		something		Möchtest du etwas trinken?	Would you like something to drink?	pron
+alles		everything		Alles gut!	All good!	pron
+zusammen		together		Wir essen zusammen.	We're eating together.	adv
+schnell		fast; quickly		Komm schnell!	Come quickly!	adj
+gleich		right away; same		Ich komme gleich.	I'll be right there.	adv
+vielleicht		maybe		Vielleicht morgen.	Maybe tomorrow.	adv
+wirklich		really		Das ist wirklich schön.	That's really nice.	adv
+natürlich		of course		Natürlich helfe ich dir.	Of course I'll help you.	adv
+gern		gladly; like to		Ich lese gern.	I like reading.	adv
+leider		unfortunately		Leider habe ich keine Zeit.	Unfortunately, I don't have time.	adv
+Zeit	die	time	die Zeiten	Ich habe keine Zeit.	I don't have time.	noun
+Jahr	das	year	die Jahre	Frohes neues Jahr!	Happy New Year!	noun
+Tag	der	day	die Tage	Guten Tag!	Good day! / Hello!	noun
+Woche	die	week	die Wochen	Bis nächste Woche!	See you next week!	noun
+Stunde	die	hour	die Stunden	Der Film dauert zwei Stunden.	The film is two hours long.	noun
+Uhr	die	clock; o'clock	die Uhren	Es ist drei Uhr.	It's three o'clock.	noun
+Mensch	der	person; human	die Menschen	Er ist ein guter Mensch.	He's a good person.	noun
+Mann	der	man; husband	die Männer	Der Mann dort ist mein Vater.	That man over there is my father.	noun
+Frau	die	woman; wife; Mrs	die Frauen	Meine Frau ist Ärztin.	My wife is a doctor.	noun
+Kind	das	child	die Kinder	Das Kind spielt im Garten.	The child is playing in the garden.	noun
+Leute		people	plural only: die Leute	Hier sind viele Leute.	There are lots of people here.	noun
+Freund	der	friend; boyfriend	die Freunde; die Freundin (f)	Das ist mein Freund Max.	This is my friend Max.	noun
+Familie	die	family	die Familien	Meine Familie ist groß.	My family is big.	noun
+Haus	das	house	die Häuser	Das Haus ist alt.	The house is old.	noun
+Stadt	die	city; town	die Städte	Berlin ist eine große Stadt.	Berlin is a big city.	noun
+Land	das	country; countryside	die Länder	Aus welchem Land kommst du?	What country are you from?	noun
+Welt	die	world	die Welten	Die Welt ist klein.	It's a small world.	noun
+Arbeit	die	work	die Arbeiten	Ich fahre mit dem Bus zur Arbeit.	I take the bus to work.	noun
+Geld	das	money	die Gelder (rare)	Ich habe kein Geld.	I don't have any money.	noun
+Wasser	das	water	no plural in everyday use	Ein Glas Wasser, bitte.	A glass of water, please.	noun
+Leben	das	life	die Leben	So ist das Leben.	That's life.	noun
+Ende	das	end	die Enden	Ende gut, alles gut.	All's well that ends well.	noun
+Frage	die	question	die Fragen	Ich habe eine Frage.	I have a question.	noun
+Problem	das	problem	die Probleme	Kein Problem!	No problem!	noun
+Name	der	name	die Namen	Wie ist dein Name?	What's your name?	noun
+Hand	die	hand	die Hände	Gib mir deine Hand.	Give me your hand.	noun
+Kopf	der	head	die Köpfe	Mir tut der Kopf weh.	I have a headache.	noun
+Nacht	die	night	die Nächte	Gute Nacht!	Good night!	noun
+Abend	der	evening	die Abende	Guten Abend!	Good evening!	noun
+Schule	die	school	die Schulen	Die Kinder sind in der Schule.	The kids are at school.	noun
+Auto	das	car	die Autos	Mein Auto ist kaputt.	My car is broken.	noun
+Musik	die	music	no plural in everyday use	Ich höre gern Musik.	I like listening to music.	noun
+Weg	der	way; path	die Wege	Ist das der richtige Weg?	Is this the right way?	noun
+Liebe	die	love	no plural in everyday use	Liebe auf den ersten Blick.	Love at first sight.	noun
+Buch	das	book	die Bücher	Das Buch ist gut.	The book is good.	noun
+sein		to be	bin, bist, ist	Ich bin müde.	I'm tired.	verb
+haben		to have	habe, hast, hat	Ich habe Hunger.	I'm hungry.	verb
+werden		to become	werde, wirst, wird	Es wird kalt.	It's getting cold.	verb
+können		can; to be able to	kann, kannst, kann	Kannst du mir helfen?	Can you help me?	verb
+müssen		must; to have to	muss, musst, muss	Ich muss gehen.	I have to go.	verb
+machen		to do; to make	mache, machst, macht	Was machst du?	What are you doing?	verb
+geben		to give	gebe, gibst, gibt	Gib mir das, bitte.	Give me that, please.	verb
+gehen		to go (on foot)	gehe, gehst, geht	Wir gehen nach Hause.	We're going home.	verb
+kommen		to come	komme, kommst, kommt	Woher kommst du?	Where are you from?	verb
+sagen		to say	sage, sagst, sagt	Was sagst du?	What are you saying?	verb
+sehen		to see	sehe, siehst, sieht	Siehst du das?	Do you see that?	verb
+wissen		to know (a fact)	weiß, weißt, weiß	Ich weiß es nicht.	I don't know.	verb
+wollen		to want	will, willst, will	Ich will nach Hause.	I want to go home.	verb
+lassen		to let; to leave	lasse, lässt, lässt	Lass mich in Ruhe!	Leave me alone!	verb
+finden		to find	finde, findest, findet	Ich finde meine Schlüssel nicht.	I can't find my keys.	verb
+nehmen		to take	nehme, nimmst, nimmt	Ich nehme den Bus.	I'm taking the bus.	verb
+bleiben		to stay	bleibe, bleibst, bleibt	Ich bleibe heute zu Hause.	I'm staying home today.	verb
+spielen		to play	spiele, spielst, spielt	Die Kinder spielen draußen.	The kids are playing outside.	verb
+arbeiten		to work	arbeite, arbeitest, arbeitet	Ich arbeite in Berlin.	I work in Berlin.	verb
+essen		to eat	esse, isst, isst	Wir essen um sieben.	We eat at seven.	verb
+sprechen		to speak	spreche, sprichst, spricht	Sprichst du Englisch?	Do you speak English?	verb
+bringen		to bring	bringe, bringst, bringt	Bring mir bitte ein Glas.	Bring me a glass, please.	verb
+mögen		to like	mag, magst, mag	Ich mag Schokolade.	I like chocolate.	verb
+möchten		would like	möchte, möchtest, möchte	Ich möchte einen Kaffee.	I'd like a coffee.	verb
+groß		big; tall		Du bist aber groß geworden!	Haven't you grown!	adj
+klein		small		Die Wohnung ist klein.	The flat is small.	adj
+neu		new		Ist das Handy neu?	Is that phone new?	adj
+alt		old		Wie alt bist du?	How old are you?	adj
+lang		long		Der Tag war lang.	It was a long day.	adj
+schön		beautiful; nice		Schönes Wetter heute!	Nice weather today!	adj
+richtig		right; correct		Das ist richtig.	That's right.	adj
+wichtig		important		Das ist sehr wichtig.	That's very important.	adj
+schwer		heavy; difficult		Die Tasche ist schwer.	The bag is heavy.	adj
