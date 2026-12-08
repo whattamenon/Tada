@@ -256,8 +256,10 @@ function end(early) {
     <div class="scroll">
       <div class="stack-8"><h1 tabindex="-1">${titleHTML}</h1><p class="t-body">${esc(lead)}</p></div>
       ${chips.length ? `<div class="chips">${chips.map((c, k) => `<span class="pill-sun${gold ? '' : ' plain'}" style="animation-delay:${200 + k * 60}ms" lang="${S.active}" translate="no">${esc(c)}</span>`).join('')}</div>` : ''}
-      <div class="tiles">${[['r', 'got it'], ['u', 'barely'], ['l', 'missed']].map(([v, t]) => `<div><b>${n[v]}</b><span class="t-label">${t}</span></div>`).join('')}</div>
+      <div class="result">
+      <div class="tiles">${[['r', 'got it', 'jade'], ['u', 'barely', 'sun'], ['l', 'missed', 'tomato']].map(([v, t, c]) => `<div><b>${n[v]}</b><span class="t-label" style="--dot:var(--${c})">${t}</span></div>`).join('')}</div>
       <div class="quilt" role="img" aria-label="Your ${R.total} cards as colours">${Array.from({ length: R.total }, (_, k) => { const f = R.firsts[k]; return `<i style="animation-delay:${400 + k * 20}ms;${f && f.v !== 'l' ? 'background:' + COLORS[f.color] : ''}"></i>`; }).join('')}</div>
+      </div>
     </div>
     <div class="foot">
       <button class="btn btn-ink" data-done>Done</button>

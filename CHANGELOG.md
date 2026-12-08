@@ -6,6 +6,21 @@ When you release: add an entry here, bump `VERSION` in `sw.js` and `APP_VERSION`
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
+Third round of tester feedback.
+
+### Changed
+- End screen: the numbers and the colour quilt now sit in one white card on the pink screen, instead of see-through tiles. Each number has a small dot in its verdict colour; unanswered squares are pale grey. The "Almost yours" word chips are solid white.
+- Fullscreen fit: the phone-width frame with rounded corners now only appears on computers with a mouse. Phones and tablets always get the full screen, with no dark edges. Page background is paper, and older browsers get a 100vh fallback.
+- Small phones (under 360px wide): the Missed / Barely / Got it keys get a little more room so labels never clip. Short screens get less space above the end-screen title.
+- Installed app status bar matches the paper background.
+
+### Added
+- Settings > Your data > Reset Tadá: clears everything on this browser after a confirmation that says what will go and offers "Save a backup first".
+- Restoring a backup when you already have progress now asks first, showing the backup's date and both word counts.
+- UX audit report in `reviews/audit-as-ux-eng.md` with the next features list.
+
 ## [0.3.0] - 2026-12-08
 
 Second round of tester feedback.

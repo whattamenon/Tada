@@ -1,12 +1,12 @@
 // Tadá · app shell: splash, first run, Play / Words / Me tabs, settings, backup.
 import { S, save, L, LANGS, VARIANTS, DATA, addLanguage, list, allWords, wordById, view, status, ws, playState,
-  strongCount, recognisedCount, milestoneHit, markKnown, hideWord, flagWord, backupBlob, restoreFrom } from './store.js';
+  strongCount, recognisedCount, milestoneHit, markKnown, hideWord, flagWord, backupBlob, restoreFrom, resetAll, parseBackup, seenCount } from './store.js';
 import { startRound } from './session.js';
-import { fx, say, canSay, clipFor, CAN_VIBRATE, IS_IOS, unlockAudio } from './media.js';
+import { fx, say, canSay, clipFor, CAN_VIBRATE, IS_IOS, unlockAudio, stopSpeech } from './media.js';
 import { $, $$, esc, icon, flag, toast, openSheet, closeSheet, sheetOpen, RM, vbadge, VWORD } from './ui.js';
 import { WORDMARK } from './wordmark.js';
 
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.4.0';
 const app = $('#app');
 const screen = id => { let s = $('#' + id); if (!s) { s = document.createElement('section'); s.id = id; s.className = 'screen'; s.hidden = true; app.insertBefore(s, $('#toast')); } return s; };
 function show(id, html, { cls = '', focus = true } = {}) {
@@ -272,6 +272,7 @@ function settings() {
       <div class="panel">
         <button class="row" data-save><span class="grow t-body">Save a backup</span>${icon('chev')}</button>
         <button class="row" data-restore><span class="grow t-body">Restore a backup</span>${icon('chev')}</button>
+        <button class="row" data-reset><span class="grow t-body">Reset Tadá</span>${icon('chev')}</button>
       </div>
       <p class="t-caption soft" style="margin-top:8px">No account. Your progress lives in this browser. Save a backup now and then, and before switching phones.</p>
       <p class="section-h">Tadá</p>
@@ -289,6 +290,7 @@ function settings() {
     if (e.target.closest('[data-flags]')) return flagsSheet();
     if (e.target.closest('[data-save]')) return saveBackup();
     if (e.target.closest('[data-restore]')) return restorePick();
+    if (e.target.closest('[data-reset]')) return resetSheet();
     if (e.target.closest('[data-install]')) return installSheet();
     if (e.target.closest('[data-about]')) return aboutSheet();
   };
@@ -301,12 +303,34 @@ function saveBackup() {
   a.download = `tada-backup-${new Date().toISOString().slice(0, 10)}.json`; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Backup saved to your downloads');
 }
+function resetSheet() {
+  const n = seenCount();
+  openSheet('Reset Tadá?', `<div class="stack">
+    <p class="t-body">This clears ${n ? `all ${n} words you’ve seen, ` : ''}your rounds, flagged words and settings on this browser, for every language. You’ll start again from the welcome screen.</p>
+    <p class="t-body">It can’t be undone. Save a backup first if you might want your progress back.</p>
+    <button class="btn btn-white" data-rsave data-autofocus>Save a backup first</button>
+    <button class="btn btn-danger" data-rgo>Reset everything</button>
+  </div>`, sh => {
+    $('[data-rsave]', sh).onclick = saveBackup;
+    $('[data-rgo]', sh).onclick = () => { stopSpeech(); resetAll(); history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+  });
+}
 function restorePick() {
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json';
   inp.onchange = async () => {
     const f = inp.files[0]; if (!f) return;
-    try { restoreFrom(await f.text()); toast('Welcome back. Everything’s restored'); S.onboarded = true; save(); go('play', true); }
-    catch (err) { toast('That file isn’t a Tadá backup. Pick the .json file you saved from Settings.'); }
+    let d;
+    try { d = parseBackup(await f.text()); }
+    catch (err) { return toast('That file isn’t a Tadá backup. Pick the .json file you saved from Settings.'); }
+    const apply = () => { closeSheet(true); restoreFrom(JSON.stringify(d)); S.onboarded = true; save(); toast('Welcome back. Everything’s restored'); go('play', true); };
+    const now = seenCount();
+    if (!now) return apply();
+    const when = d.savedAt ? new Date(d.savedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'an earlier day';
+    openSheet('Replace your progress?', `<div class="stack">
+      <p class="t-body">This backup is from ${esc(when)} and has ${seenCount(d.state)} words. It replaces the ${now} words on this browser now.</p>
+      <button class="btn btn-ink" data-rgo>Restore backup</button>
+      <button class="btn btn-white" data-autofocus data-close>Keep what’s here</button>
+    </div>`, sh => { $('[data-rgo]', sh).onclick = apply; });
   };
   inp.click();
 }

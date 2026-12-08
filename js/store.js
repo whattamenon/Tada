@@ -33,6 +33,7 @@ function load() {
   return fresh();
 }
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full or blocked */ } }
+export function resetAll() { S = fresh(); try { localStorage.removeItem(KEY); } catch (e) { /* blocked */ } }
 export function replaceAll(next) { S = { ...fresh(), ...next, settings: { ...fresh().settings, ...next.settings } }; save(); }
 
 // Local calendar day number, so "two different days" follows the person's own midnight.
@@ -172,8 +173,10 @@ export function flagWord(id, note) { S.flags = [...S.flags.filter(f => !(f.id ==
 export function backupBlob() {
   return new Blob([JSON.stringify({ app: 'tada', kind: 'backup', savedAt: new Date().toISOString(), state: S }, null, 1)], { type: 'application/json' });
 }
-export function restoreFrom(text) {
+export function parseBackup(text) {
   const d = JSON.parse(text);
   if (!d || d.app !== 'tada' || !d.state || d.state.v !== 1) throw new Error('not a Tadá backup');
-  replaceAll(d.state);
+  return d;
 }
+export const seenCount = st => Object.values((st || S).langs || {}).reduce((a, l) => a + Object.keys(l.words || {}).length, 0);
+export function restoreFrom(text) { replaceAll(parseBackup(text).state); }
