@@ -6,6 +6,23 @@ When you release: add an entry here, bump `VERSION` in `sw.js` and `APP_VERSION`
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-11
+
+### Changed
+- Play screen redesigned to three things: the heading ("Ready when you are"), the current pack card and the Play button.
+- "This week" is now a small header ("This week" with "3 days · 60 cards") with seven small tomato bars beside it, Monday first. A taller bar means more cards that day; days without a round show a short grey stub. On phones narrower than 360px the header text is a little smaller so both fit on one line. Still fresh every Monday, no streak.
+- The pack card is white with the pack name, "8 / 50 strong" and a thin ink progress bar. It now sits above the Play button.
+
+### Removed
+- The "New this round" peek card.
+- The round preview (the "5 new · 10 to refresh" legend and the coloured strip).
+
+### Fixed
+- Updates show up sooner: the service worker now checks GitHub Pages for a changed file every time, instead of using the browser's cached copy for up to 10 minutes.
+
+### Added
+- Each round's card count is saved per day (last 60 days) for the week bars. Days played before 0.7.0 have no count, so they show a mid-height bar.
+
 ## [0.6.0] - 2026-12-09
 
 ### Added

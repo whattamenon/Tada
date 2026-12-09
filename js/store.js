@@ -187,13 +187,20 @@ export function answer(c, v) {
   return turned;
 }
 export function finishRound(n) {
-  if (n > 0) { S.rounds += 1; L().rounds += 1; const t = today(); S.days = [...new Set([...(S.days || []), t])].filter(d => d > t - 60); save(); }
+  if (n > 0) {
+    S.rounds += 1; L().rounds += 1; const t = today();
+    S.days = [...new Set([...(S.days || []), t])].filter(d => d > t - 60);
+    const dc = S.dayCards || {}; dc[t] = (dc[t] || 0) + n;
+    S.dayCards = Object.fromEntries(Object.entries(dc).filter(([d]) => +d > t - 60));
+    save();
+  }
 }
-// This week (Monday first): which days had a round. Never counts a streak or shows a missed day as lost.
+// This week (Monday first): which days had a round and how many cards. Never counts a streak or shows a missed day as lost.
+// cards is null for days played before 0.7.0, when counts were not kept.
 export function weekDays() {
-  const t = today(), mon = t - (new Date().getDay() + 6) % 7, played = new Set(S.days || []);
+  const t = today(), mon = t - (new Date().getDay() + 6) % 7, played = new Set(S.days || []), dc = S.dayCards || {};
   for (const l of Object.values(S.langs)) for (const w of Object.values(l.words)) if (w.seen) played.add(w.seen);
-  return Array.from({ length: 7 }, (_, i) => ({ day: mon + i, played: played.has(mon + i), today: mon + i === t, future: mon + i > t }));
+  return Array.from({ length: 7 }, (_, i) => { const d = mon + i; return { day: d, played: played.has(d), cards: dc[d] || null, today: d === t, future: d > t }; });
 }
 export function strongCount(lang = S.active) { return Object.values(S.langs[lang].words).filter(s => s.strong && !s.hidden).length; }
 export function recognisedCount(lang = S.active) { return Object.values(S.langs[lang].words).filter(s => !s.strong && !s.hidden && s.r && s.r.n > 0).length; }
