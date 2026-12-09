@@ -1,0 +1,51 @@
+# Tadá · Italian · Food and drink pack. Same rules as it.tsv. Claude draft, NEEDS NATIVE REVIEW.
+colazione	la	breakfast		La colazione è pronta.	Breakfast is ready.	noun
+pranzo	il	lunch		Cosa c'è per pranzo?	What's for lunch?	noun
+cena	la	dinner		La cena è alle otto.	Dinner is at eight.	noun
+carne	la	meat		Non mangio carne.	I don't eat meat.	noun
+pesce	il	fish		Il pesce è freschissimo.	The fish is really fresh.	noun
+pollo	il	chicken		Prendo il pollo con il riso.	I'll have the chicken with rice.	noun
+uovo	l’	egg		Due uova, per favore.	Two eggs, please.	noun
+formaggio	il	cheese		Adoro il formaggio.	I love cheese.	noun
+latte	il	milk		Un caffè con un po' di latte.	A coffee with a little milk.	noun
+burro	il	butter		Pane e burro.	Bread and butter.	noun
+riso	il	rice		Il riso è buonissimo.	The rice is delicious.	noun
+pasta	la	pasta		Stasera facciamo la pasta.	We're making pasta tonight.	noun
+zuppa	la	soup		La zuppa è calda.	The soup is hot.	noun
+insalata	l’	salad		Un'insalata verde, per favore.	A green salad, please.	noun
+mela	la	apple		Mangio una mela al giorno.	I eat an apple a day.	noun
+arancia	l’	orange		Una spremuta d'arancia, per favore.	A fresh orange juice, please.	noun
+banana	la	banana		La banana è matura.	The banana is ripe.	noun
+limone	il	lemon		Acqua con limone.	Water with lemon.	noun
+pomodoro	il	tomato		Pasta al pomodoro.	Pasta with tomato sauce.	noun
+patata	la	potato		Mi piacciono le patate.	I like potatoes.	noun
+verdura	la	vegetables		Mangia più verdura!	Eat more vegetables!	noun
+zucchero	lo	sugar		Un caffè senza zucchero.	A coffee without sugar.	noun
+sale	il	salt		Mi passi il sale?	Can you pass me the salt?	noun
+olio	l’	oil		Pane con olio d'oliva.	Bread with olive oil.	noun
+cioccolato	il	chocolate		Adoro il cioccolato.	I love chocolate.	noun
+torta	la	cake		Una torta di compleanno.	A birthday cake.	noun
+gelato	il	ice cream		Un gelato alla fragola, per favore.	A strawberry ice cream, please.	noun
+tè	il	tea		Un tè caldo.	A hot tea.	noun
+birra	la	beer		Una birra media, per favore.	A medium beer, please.	noun
+succo	il	juice		Un succo di mela.	An apple juice.	noun
+bicchiere	il	glass		Un bicchiere d'acqua, per favore.	A glass of water, please.	noun
+tazza	la	cup		Una tazza di tè.	A cup of tea.	noun
+piatto	il	plate; dish		Il piatto del giorno.	The dish of the day.	noun
+coltello	il	knife		Mi serve un coltello.	I need a knife.	noun
+forchetta	la	fork		Mi porta una forchetta?	Could you bring me a fork?	noun
+cucchiaio	il	spoon		Manca un cucchiaio.	There's a spoon missing.	noun
+cameriere	il	waiter		Il cameriere è molto gentile.	The waiter is very kind.	noun
+cucina	la	kitchen; cooking		Sono in cucina.	I'm in the kitchen.	noun
+fame	la	hunger		Ho fame.	I'm hungry.	noun
+sete	la	thirst		Ho tanta sete.	I'm really thirsty.	noun
+bottiglia	la	bottle		Una bottiglia d'acqua.	A bottle of water.	noun
+panino	il	sandwich; roll		Un panino al prosciutto.	A ham sandwich.	noun
+dolce	il	dessert; sweet		Cosa c'è per dolce?	What's for dessert?	noun
+fragola	la	strawberry		Adoro le fragole.	I love strawberries.	noun
+cipolla	la	onion		Senza cipolla, per favore.	Without onion, please.	noun
+assaggiare		to taste; to try		Vuoi assaggiare?	Do you want a taste?	verb
+ordinare		to order		Ordiniamo una pizza.	Let's order a pizza.	verb
+cucinare		to cook		Mi piace cucinare.	I like cooking.	verb
+fresco		fresh		Il pane è fresco.	The bread is fresh.	adj
+piccante		spicy		È piccante?	Is it spicy?	adj

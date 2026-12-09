@@ -50,6 +50,15 @@ export function addLanguage(lang, variant) {
 export const L = () => S.langs[S.active];
 export const variant = () => VARIANTS[L().variant];
 export function list(lang = S.active) { const d = DATA[lang]; return d.lists.find(l => l.id === S.langs[lang].next) || d.lists[0]; }
+// Packs unlock one by one: the next opens once every word in the current pack has been met.
+export function unlockedLists(lang = S.active) { const d = DATA[lang].lists, i = d.indexOf(list(lang)); return d.slice(0, i + 1); }
+export function unlockedWords(lang = S.active) { return unlockedLists(lang).flatMap(l => l.words); }
+export function nextPack(lang = S.active) { const d = DATA[lang].lists; return d[d.indexOf(list(lang)) + 1] || null; }
+export function checkUnlock(lang = S.active) {
+  const cur = list(lang), nx = nextPack(lang);
+  if (!nx || cur.words.some(w => !S.langs[lang].words[w.id])) return null;
+  S.langs[lang].next = nx.id; save(); return { from: cur, to: nx };
+}
 export function allWords(lang = S.active) { return DATA[lang].lists.flatMap(l => l.words); }
 export function wordById(id, lang = S.active) { return allWords(lang).find(w => w.id === id); }
 // Variant overrides (Latin America may use another word or sentence).

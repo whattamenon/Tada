@@ -184,6 +184,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .sent .es{display:block}
 .sent .en{display:block;opacity:.75;font:400 14px/20px var(--font-text);margin-top:var(--space-1)}
 .cred{opacity:.75}
+.row.locked{color:var(--ink-soft)}
 .cflag{position:absolute;top:var(--space-3);right:var(--space-3);width:var(--h-40);height:var(--h-40);border-radius:var(--radius-pill);display:grid;place-items:center;color:inherit;opacity:.7;transition:opacity var(--dur-fast) ease,transform var(--dur-press) var(--ease-out)}
 .cflag svg{width:20px;height:20px}
 .cflag:active{transform:scale(.92)}

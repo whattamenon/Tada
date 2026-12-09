@@ -1,0 +1,51 @@
+# Tadá · Spanish · Food and drink pack. Same rules as es.tsv (wordfreq top 10,000, everyday words). Claude draft, NEEDS NATIVE REVIEW.
+desayuno	el	breakfast		El desayuno está listo.	Breakfast is ready.	noun	
+almuerzo	el	lunch		¿Qué hay de almuerzo?	What's for lunch?	noun	
+carne	la	meat		No como carne.	I don't eat meat.	noun	
+pescado	el	fish (food)		El pescado está muy fresco.	The fish is very fresh.	noun	
+pollo	el	chicken		Quiero pollo con arroz.	I'd like chicken with rice.	noun	
+huevo	el	egg		Dos huevos fritos, por favor.	Two fried eggs, please.	noun	
+queso	el	cheese		Me encanta el queso.	I love cheese.	noun	
+mantequilla	la	butter		Pan con mantequilla.	Bread and butter.	noun	
+arroz	el	rice		El arroz está riquísimo.	The rice is delicious.	noun	
+sopa	la	soup		La sopa está caliente.	The soup is hot.	noun	
+ensalada	la	salad		Una ensalada verde, por favor.	A green salad, please.	noun	
+manzana	la	apple		Como una manzana cada día.	I eat an apple every day.	noun	
+naranja	la	orange		Un zumo de naranja, por favor.	An orange juice, please.	noun	jugo de naranja|Un jugo de naranja, por favor.
+plátano	el	banana		El plátano está maduro.	The banana is ripe.	noun	banana|La banana está madura.
+limón	el	lemon		Agua con limón.	Water with lemon.	noun	
+tomate	el	tomato		Una ensalada de tomate.	A tomato salad.	noun	
+patata	la	potato		Me gustan las patatas fritas.	I like chips.	noun	papa|Me gustan las papas fritas.
+verdura	la	vegetables		Hay que comer verdura.	You should eat vegetables.	noun	
+azúcar	el	sugar		Un café sin azúcar.	A coffee without sugar.	noun	
+sal	la	salt		¿Me pasas la sal?	Can you pass me the salt?	noun	
+aceite	el	oil		Pan con aceite de oliva.	Bread with olive oil.	noun	
+chocolate	el	chocolate		Me encanta el chocolate.	I love chocolate.	noun	
+pastel	el	cake		Un pastel de cumpleaños.	A birthday cake.	noun	
+helado	el	ice cream		Un helado de fresa, por favor.	A strawberry ice cream, please.	noun	
+té	el	tea		Un té con leche.	A tea with milk.	noun	
+vino	el	wine		Una copa de vino tinto.	A glass of red wine.	noun	
+zumo	el	juice		Un zumo de manzana.	An apple juice.	noun	jugo|Un jugo de manzana.
+vaso	el	glass (for drinking)		Un vaso de agua, por favor.	A glass of water, please.	noun	
+taza	la	cup		Una taza de té.	A cup of tea.	noun	
+plato	el	plate; dish		El plato del día.	The dish of the day.	noun	
+cuchillo	el	knife		Necesito un cuchillo.	I need a knife.	noun	
+tenedor	el	fork		¿Me trae un tenedor?	Could you bring me a fork?	noun	
+cuchara	la	spoon		Falta una cuchara.	There's a spoon missing.	noun	
+camarero	el	waiter		El camarero es muy amable.	The waiter is very kind.	noun	mesero|El mesero es muy amable.
+cocina	la	kitchen; cooking		Estoy en la cocina.	I'm in the kitchen.	noun	
+hambre	el	hunger		Tengo hambre.	I'm hungry.	noun	
+sed	la	thirst		Tengo mucha sed.	I'm really thirsty.	noun	
+botella	la	bottle		Una botella de agua.	A bottle of water.	noun	
+cuenta	la	bill; check		La cuenta, por favor.	The bill, please.	noun	
+postre	el	dessert		¿Qué hay de postre?	What's for dessert?	noun	
+fresa	la	strawberry		Me encantan las fresas.	I love strawberries.	noun	
+cebolla	la	onion		Sin cebolla, por favor.	Without onion, please.	noun	
+ajo	el	garlic		La salsa lleva ajo.	The sauce has garlic in it.	noun	
+probar		to try; to taste		¿Quieres probar?	Do you want to try it?	verb	
+pedir		to order; to ask for		Vamos a pedir una pizza.	Let's order a pizza.	verb	
+desayunar		to have breakfast		Desayuno a las ocho.	I have breakfast at eight.	verb	
+fresco		fresh		El pan está fresco.	The bread is fresh.	adj	
+dulce		sweet		Este pastel es muy dulce.	This cake is very sweet.	adj	
+picante		spicy		¿Es picante?	Is it spicy?	adj	
+delicioso		delicious		¡Está delicioso!	It's delicious!	adj	

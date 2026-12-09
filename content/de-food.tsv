@@ -1,0 +1,51 @@
+# Tadá · German · Food and drink pack. Same rules as de.tsv. Claude draft, NEEDS NATIVE REVIEW.
+Mittagessen	das	lunch		Was gibt es zum Mittagessen?	What's for lunch?	noun
+Abendessen	das	dinner		Das Abendessen ist fertig.	Dinner is ready.	noun
+Fleisch	das	meat		Ich esse kein Fleisch.	I don't eat meat.	noun
+Fisch	der	fish	die Fische	Der Fisch ist sehr frisch.	The fish is very fresh.	noun
+Hähnchen	das	chicken	die Hähnchen	Ich nehme das Hähnchen mit Reis.	I'll have the chicken with rice.	noun
+Ei	das	egg	die Eier	Zwei Eier, bitte.	Two eggs, please.	noun
+Käse	der	cheese		Ich liebe Käse.	I love cheese.	noun
+Butter	die	butter		Brot mit Butter.	Bread and butter.	noun
+Reis	der	rice		Der Reis ist lecker.	The rice is tasty.	noun
+Nudeln	die	pasta; noodles	plural	Heute gibt es Nudeln.	We're having pasta today.	noun
+Suppe	die	soup	die Suppen	Die Suppe ist heiß.	The soup is hot.	noun
+Salat	der	salad	die Salate	Einen grünen Salat, bitte.	A green salad, please.	noun
+Apfel	der	apple	die Äpfel	Ich esse jeden Tag einen Apfel.	I eat an apple every day.	noun
+Orange	die	orange	die Orangen	Ein Orangensaft, bitte.	An orange juice, please.	noun
+Banane	die	banana	die Bananen	Die Banane ist reif.	The banana is ripe.	noun
+Zitrone	die	lemon	die Zitronen	Wasser mit Zitrone.	Water with lemon.	noun
+Tomate	die	tomato	die Tomaten	Ein Salat mit Tomaten.	A salad with tomatoes.	noun
+Kartoffel	die	potato	die Kartoffeln	Ich mag Kartoffeln.	I like potatoes.	noun
+Gemüse	das	vegetables		Iss mehr Gemüse!	Eat more vegetables!	noun
+Zucker	der	sugar		Kaffee ohne Zucker, bitte.	Coffee without sugar, please.	noun
+Salz	das	salt		Kannst du mir das Salz geben?	Can you pass me the salt?	noun
+Öl	das	oil		Brot mit Olivenöl.	Bread with olive oil.	noun
+Schokolade	die	chocolate		Ich liebe Schokolade.	I love chocolate.	noun
+Kuchen	der	cake	die Kuchen	Ein Stück Kuchen, bitte.	A piece of cake, please.	noun
+Eis	das	ice cream; ice		Ein Eis, bitte!	An ice cream, please!	noun
+Tee	der	tea	die Tees	Einen Tee mit Milch.	A tea with milk.	noun
+Wein	der	wine	die Weine	Ein Glas Rotwein, bitte.	A glass of red wine, please.	noun
+Saft	der	juice	die Säfte	Ein Apfelsaft, bitte.	An apple juice, please.	noun
+Glas	das	glass	die Gläser	Ein Glas Wasser, bitte.	A glass of water, please.	noun
+Tasse	die	cup	die Tassen	Eine Tasse Tee.	A cup of tea.	noun
+Teller	der	plate	die Teller	Der Teller ist leer.	The plate is empty.	noun
+Messer	das	knife	die Messer	Ich brauche ein Messer.	I need a knife.	noun
+Gabel	die	fork	die Gabeln	Können Sie mir eine Gabel bringen?	Could you bring me a fork?	noun
+Löffel	der	spoon	die Löffel	Es fehlt ein Löffel.	There's a spoon missing.	noun
+Kellner	der	waiter	die Kellner	Der Kellner ist sehr nett.	The waiter is very nice.	noun
+Küche	die	kitchen; cooking	die Küchen	Ich bin in der Küche.	I'm in the kitchen.	noun
+Hunger	der	hunger		Ich habe Hunger.	I'm hungry.	noun
+Durst	der	thirst		Ich habe großen Durst.	I'm really thirsty.	noun
+Flasche	die	bottle	die Flaschen	Eine Flasche Wasser.	A bottle of water.	noun
+Rechnung	die	bill; check	die Rechnungen	Die Rechnung, bitte.	The bill, please.	noun
+Nachtisch	der	dessert		Was gibt es zum Nachtisch?	What's for dessert?	noun
+Wurst	die	sausage	die Würste	Eine Wurst mit Senf, bitte.	A sausage with mustard, please.	noun
+Zwiebel	die	onion	die Zwiebeln	Ohne Zwiebeln, bitte.	Without onions, please.	noun
+Brötchen	das	bread roll	die Brötchen	Zwei Brötchen, bitte.	Two rolls, please.	noun
+probieren		to try; to taste		Willst du mal probieren?	Do you want to try it?	verb
+bestellen		to order		Wir bestellen eine Pizza.	We're ordering a pizza.	verb
+frühstücken		to have breakfast		Ich frühstücke um acht.	I have breakfast at eight.	verb
+frisch		fresh		Das Brot ist frisch.	The bread is fresh.	adj
+süß		sweet		Der Kuchen ist sehr süß.	The cake is very sweet.	adj
+scharf		spicy; sharp		Ist das scharf?	Is it spicy?	adj

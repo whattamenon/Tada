@@ -1,6 +1,6 @@
 // Tadá · app shell: splash, first run, Play / Words / Me tabs, settings, backup.
 import { S, save, L, LANGS, VARIANTS, DATA, addLanguage, list, allWords, wordById, view, status, ws, playState,
-  strongCount, recognisedCount, milestoneHit, markKnown, hideWord, flagWord, backupBlob, restoreFrom, resetAll, parseBackup, seenCount, buildRound, knownPick, upcomingNew, today, nextDue, newLeft } from './store.js';
+  strongCount, recognisedCount, milestoneHit, markKnown, hideWord, flagWord, backupBlob, restoreFrom, resetAll, parseBackup, seenCount, buildRound, knownPick, upcomingNew, today, nextDue, newLeft, unlockedLists, unlockedWords, nextPack, checkUnlock } from './store.js';
 import { startRound, COLORS, ORDER, pattern } from './session.js';
 import { fx, say, canSay, clipFor, CAN_VIBRATE, IS_IOS, unlockAudio, stopSpeech } from './media.js';
 import { $, $$, esc, icon, flag, toast, openSheet, closeSheet, sheetOpen, RM, vbadge, VWORD } from './ui.js';
@@ -101,6 +101,15 @@ function milestone(n, next) {
   fx('end');
   $('[data-go]', s).onclick = next;
 }
+function packUnlocked({ from, to }) {
+  const s = show('unlock', `
+    <div class="welcome unlock" style="flex:1;display:flex;flex-direction:column;background:var(--cobalt);color:var(--paper)">
+      <div class="hero"><p class="t-label">New pack unlocked</p><h1 class="t-display">${esc(to.name)}</h1><p class="t-body">You’ve met all ${from.words.length} words in ${esc(from.name)}. ${to.words.length} new words join your rounds next.</p></div>
+      <div class="foot"><button class="btn btn-white" data-go>Keep going</button></div>
+    </div>`);
+  fx('end');
+  $('[data-go]', s).onclick = () => go('play', true);
+}
 function placement() {
   const cand = list().words.filter(w => !ws(w.id)).slice(0, 24).map(view);
   const picked = new Set();
@@ -127,6 +136,7 @@ const tabbar = cur => `<nav class="tabbar" aria-label="Main">${TABS.map(([id, t,
 const chip = () => { const v = L().variant; return `<button class="chip press" data-langsheet aria-label="Language: ${esc(VARIANTS[v].full)}. Change">${flagOf(v)}<span>${VARIANTS[v].code}</span>${icon('down')}</button>`; };
 
 function playTab() {
+  const up = checkUnlock(); if (up) return packUnlocked(up);
   const p = playState();
   const kind = p.caughtUp ? (p.seen ? 'drill' : null) : 'round';
   const plan = kind ? buildRound(kind) : [];
@@ -210,14 +220,17 @@ function langSheet() {
 const STATUS = { strong: ['Strong', 'strong'], recognised: ['Learning', ''], learning: ['Learning', ''], new: ['New', 'new'] };
 let wordsFilter = 'all', wordsQuery = '';
 function wordsTab() {
-  const l = list();
-  const counts = { strong: 0, recognised: 0, learning: 0, new: 0 }; l.words.forEach(w => counts[status(w.id)]++);
+  const l = { words: unlockedWords() }, nx = nextPack(), cur = list();
+  const packRow = pk => { const c = { strong: 0, recognised: 0, learning: 0, new: 0 }; pk.words.forEach(w => c[status(w.id)]++);
+    return `<div class="row" style="min-height:72px"><span class="grow"><b class="t-body" style="font-weight:600">${esc(pk.name)}</b><span class="t-label soft tnum" style="font-weight:400">${c.strong} strong · ${c.recognised + c.learning} learning · ${c.new} new</span></span></div>`; };
+  const toGo = cur.words.filter(w => !ws(w.id)).length;
+  const lockRow = nx ? `<div class="row locked" style="min-height:72px">${icon('lock')}<span class="grow"><b class="t-body" style="font-weight:600">${esc(nx.name)}</b><span class="t-label soft tnum" style="font-weight:400">Unlocks after you meet every word in ${esc(cur.name)} · ${toGo} to go</span></span></div>` : '';
   const s = show('words', `
     <div class="topbar" style="padding:0 24px"><h1 class="t-title grow">Words</h1></div>
     <div class="scroll">
       <label class="search">${icon('search')}<span class="sr">Search words</span><input type="search" name="q" placeholder="Search ${langLabel(S.active)} or English…" value="${esc(wordsQuery)}" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
-      <p class="section-h">Next up</p>
-      <div class="panel"><div class="row" style="min-height:72px"><span class="grow"><b class="t-body" style="font-weight:600">${esc(l.name)}</b><span class="t-label soft tnum" style="font-weight:400">${counts.strong} strong · ${counts.recognised + counts.learning} learning · ${counts.new} new</span></span></div></div>
+      <p class="section-h">Packs</p>
+      <div class="panel">${unlockedLists().slice().reverse().map(packRow).join('')}${lockRow}</div>
       <div class="seg" role="radiogroup" aria-label="Show" style="margin-top:16px">${[['all', 'All'], ['strong', 'Strong'], ['seen', 'Learning'], ['new', 'New']].map(([k, t]) => `<button role="radio" aria-checked="${wordsFilter === k}" data-f="${k}">${t}</button>`).join('')}</div>
       <div class="panel" style="margin-top:16px" data-list></div>
       <p class="t-caption soft" style="margin-top:16px">${esc(DATA[S.active].review)}</p>
@@ -279,7 +292,7 @@ function flagSheet(id, w) {
 }
 
 function meTab() {
-  const strong = strongCount(), rec = recognisedCount(), l = list(), total = l.words.length;
+  const strong = strongCount(), rec = recognisedCount(), l = list(), total = unlockedWords().length;
   const pct = n => (100 * n / total).toFixed(1) + '%';
   const s = show('me', `
     <div class="topbar" style="padding:0 16px 0 24px"><h1 class="t-title grow">Me</h1><button class="icon-btn" data-settings aria-label="Settings">${icon('gear')}</button></div>

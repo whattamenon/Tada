@@ -13,6 +13,8 @@ When you release: add an entry here, bump `VERSION` in `sw.js` and `APP_VERSION`
 - Play screen: a peek card for a word from your next round (tap to flip, speaker to hear it). It shows the round's first new word, or the next new word coming up, or a word you know well. Below it, a preview of the round as 20 squares with a legend (to refresh, new words, to practise). The Play button starts exactly the round you previewed.
 - All caught up now says when to come back, for example "Come back tomorrow for 15 new words and 6 to refresh."
 - Flag a mistake straight from the back of a card (small flag icon). The round waits while the sheet is open.
+- Word packs that unlock one by one: the next pack opens once you've met every word in the current one, with a "New pack unlocked" screen. First pack after First 100: Food and drink (50 words each in Spanish, German and Italian, drafts that need a native check). Topic packs allow words up to the wordfreq top 25,000, because everyday topic words like fork or lemon are rarer in text than in life.
+- Words tab lists your packs, newest first, plus the locked next pack and how many words are left to meet.
 
 ### Changed
 - Answer labels are now Knew it, Almost and Not yet (were Got it, Barely, Missed), on buttons, swipe hints, stamps, the end screen and keyboard help.
