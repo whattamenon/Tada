@@ -1,12 +1,12 @@
 // Tadá · app shell: splash, first run, Play / Words / Me tabs, settings, backup.
 import { S, save, L, LANGS, VARIANTS, DATA, addLanguage, list, allWords, wordById, view, status, ws, playState,
-  strongCount, recognisedCount, milestoneHit, markKnown, hideWord, flagWord, backupBlob, restoreFrom, resetAll, parseBackup, seenCount, buildRound, knownPick, upcomingNew, today, nextDue, newLeft, unlockedLists, unlockedWords, nextPack, checkUnlock } from './store.js';
+  strongCount, recognisedCount, milestoneHit, markKnown, hideWord, flagWord, backupBlob, restoreFrom, resetAll, parseBackup, seenCount, buildRound, knownPick, upcomingNew, today, nextDue, newLeft, unlockedLists, unlockedWords, nextPack, checkUnlock, weekDays } from './store.js';
 import { startRound, COLORS, ORDER, pattern } from './session.js';
 import { fx, say, canSay, clipFor, CAN_VIBRATE, IS_IOS, unlockAudio, stopSpeech } from './media.js';
 import { $, $$, esc, icon, flag, toast, openSheet, closeSheet, sheetOpen, RM, vbadge, VWORD } from './ui.js';
 import { WORDMARK } from './wordmark.js';
 
-const APP_VERSION = '0.5.0';
+const APP_VERSION = '0.6.0';
 const app = $('#app');
 const screen = id => { let s = $('#' + id); if (!s) { s = document.createElement('section'); s.id = id; s.className = 'screen'; s.hidden = true; app.insertBefore(s, $('#toast')); } return s; };
 function show(id, html, { cls = '', focus = true } = {}) {
@@ -169,6 +169,7 @@ function playTab() {
   const l = list(), strong = l.words.filter(w => status(w.id) === 'strong').length;
   const s = show('play', `
     <div class="topbar" style="padding:0 24px">${chip()}</div>
+    ${weekHTML()}
     <div class="play-main">
       ${peek}
       <h1 class="t-display">${h}</h1>
@@ -192,6 +193,16 @@ function playTab() {
     const sp = e.target.closest('[data-peek-say]'); if (sp) { unlockAudio(); return say(pw, 'w', sp); }
     if (e.target.closest('[data-langsheet]')) return langSheet();
   };
+}
+// This week: seven dots that light up on days you played. Fresh each Monday, no streak, no loss.
+function weekHTML() {
+  const wk = weekDays(), n = wk.filter(d => d.played).length;
+  const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const line = n === 0 ? 'A fresh week' : n === 1 ? '1 day this week' : `${n} days this week`;
+  return `<div class="week" role="img" aria-label="${line}: ${wk.filter(d => d.played).map(d => names[wk.indexOf(d)]).join(', ') || 'no rounds yet'}">
+      <p class="t-label">${line}</p>
+      <div class="wdots" aria-hidden="true">${wk.map((d, i) => `<span class="wd${d.played ? ' on' : ''}${d.today ? ' now' : ''}"><i></i><b class="t-caption">${names[i][0]}</b></span>`).join('')}</div>
+    </div>`;
 }
 // Caught up: say when there is something new to do, without guilt.
 function comeBack(p) {

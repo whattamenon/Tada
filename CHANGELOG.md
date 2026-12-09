@@ -6,6 +6,19 @@ When you release: add an entry here, bump `VERSION` in `sw.js` and `APP_VERSION`
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-09
+
+### Added
+- Play screen: "This week" row with seven day dots (Monday first) that light up on days you played, plus a line like "3 days this week". It starts fresh every Monday and never counts a streak or marks a missed day.
+
+### Fixed (contrast check, WCAG AA)
+- Example-sentence translations, credit lines and plural notes on coloured cards went from 75% to 90% opacity: 4.0 to 5.0 on tomato, 4.0 to 5.1 on cobalt, 4.4 to 5.7 on pink. All now pass 4.5:1.
+- The "Tap the words you know" placement button was ink at 40% opacity (3.6:1). It's now soft ink on tint (6.0:1).
+- Focus rings were cobalt everywhere, which disappeared on cobalt cards and the unlock screen (1:1) and was faint on the tomato end screen (1.9:1). They're now ink on tomato, sun, pink and jade and paper on cobalt (5.5:1 or more).
+- Toggles: the off track was light grey (1.5:1). It's now soft ink with a white knob (7.2:1), and on is jade with an ink knob (7.1:1).
+- Segmented controls (New words a day, Words filters): the selected pill was white on beige (1.2:1). It's now ink with paper text.
+- Small phones (under 700px tall) hide the peek card so the Play button stays on screen.
+
 ## [0.5.0] - 2026-12-09
 
 ### Added

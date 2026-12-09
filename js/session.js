@@ -60,7 +60,7 @@ function cardHTML(c, peek) {
     ${recall
       ? `<p class="tw"><span class="word" lang="${lang}" translate="no">${art}${esc(w.w)}</span>${spk('w')}</p><p class="t-label">${esc(w.en)}</p>`
       : `<p class="word">${esc(w.en)}</p><p class="tw"><span class="t-label" lang="${lang}" translate="no">${art}${esc(w.w)}</span>${spk('w')}</p>`}
-    ${w.n ? `<p class="t-label" style="opacity:.75" lang="${lang}" translate="no">${esc(w.n)}</p>` : ''}
+    ${w.n ? `<p class="t-label" style="opacity:.9" lang="${lang}" translate="no">${esc(w.n)}</p>` : ''}
     ${clip ? `<p class="t-caption cred">Voice: ${esc(clip.credit[0])}, ${esc(clip.credit[1])} · ${esc(clip.credit[2])} · Lingua Libre</p>` : ''}
     ${R && R.onFlag ? `<button class="cflag" data-flag aria-label="Flag a mistake in this card">${icon('flag')}</button>` : ''}
     <div class="sent"><p class="tw"><span class="es t-body" lang="${lang}" translate="no">${esc(w.s)}</span>${spk('s')}</p><p class="en">${esc(w.se)}</p></div>`;
