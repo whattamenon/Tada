@@ -1,7 +1,7 @@
 // Tadá service worker: app shell cached on first visit, audio cached as it plays. Bump VERSION on every release.
-const VERSION = 'tada-0.4.0';
+const VERSION = 'tada-0.5.0';
 const SHELL = ['./', 'index.html', 'css/fonts.css', 'css/tokens.css', 'css/app.css', 'js/main.js', 'js/store.js', 'js/session.js', 'js/media.js', 'js/ui.js', 'js/wordmark.js',
-  'data/es.js', 'data/de.js', 'content/ll-credits.json', 'fonts/inter-latin.woff2', 'fonts/unbounded-latin.woff2', 'favicon.svg', 'site.webmanifest', 'icon-192.png'];
+  'data/es.js', 'data/de.js', 'data/it.js', 'content/ll-credits.json', 'fonts/inter-latin.woff2', 'fonts/unbounded-latin.woff2', 'favicon.svg', 'site.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

@@ -1,12 +1,12 @@
 // Tadá · app shell: splash, first run, Play / Words / Me tabs, settings, backup.
 import { S, save, L, LANGS, VARIANTS, DATA, addLanguage, list, allWords, wordById, view, status, ws, playState,
-  strongCount, recognisedCount, milestoneHit, markKnown, hideWord, flagWord, backupBlob, restoreFrom, resetAll, parseBackup, seenCount } from './store.js';
-import { startRound } from './session.js';
+  strongCount, recognisedCount, milestoneHit, markKnown, hideWord, flagWord, backupBlob, restoreFrom, resetAll, parseBackup, seenCount, buildRound, knownPick, upcomingNew, today, nextDue, newLeft } from './store.js';
+import { startRound, COLORS, ORDER, pattern } from './session.js';
 import { fx, say, canSay, clipFor, CAN_VIBRATE, IS_IOS, unlockAudio, stopSpeech } from './media.js';
 import { $, $$, esc, icon, flag, toast, openSheet, closeSheet, sheetOpen, RM, vbadge, VWORD } from './ui.js';
 import { WORDMARK } from './wordmark.js';
 
-const APP_VERSION = '0.4.0';
+const APP_VERSION = '0.5.0';
 const app = $('#app');
 const screen = id => { let s = $('#' + id); if (!s) { s = document.createElement('section'); s.id = id; s.className = 'screen'; s.hidden = true; app.insertBefore(s, $('#toast')); } return s; };
 function show(id, html, { cls = '', focus = true } = {}) {
@@ -45,7 +45,7 @@ function pickLanguage(adding) {
   const s = show('lang', `
     ${adding ? `<div class="topbar"><button class="icon-btn" data-back aria-label="Back">${icon('back')}</button></div>` : ''}
     <div class="onb-h"${adding ? ' style="padding-top:0"' : ''}><h1 class="t-title">${adding ? 'Add a language' : 'What are we learning?'}</h1></div>
-    <div class="scroll stack">${langs.map(l => `<button class="tile" data-l="${l}">${flag(l === 'es' ? 'es' : 'de')}<span class="txt"><b>${langLabel(l)}</b><small>${l === 'es' ? 'Spain or Latin America' : 'Germany'}</small></span>${icon('chev')}</button>`).join('')}</div>
+    <div class="scroll stack">${langs.map(l => `<button class="tile" data-l="${l}">${flag(VARIANTS[LANGS[l].variants[0]].flag)}<span class="txt"><b>${langLabel(l)}</b><small>${l === 'es' ? 'Spain or Latin America' : VARIANTS[LANGS[l].variants[0]].name}</small></span>${icon('chev')}</button>`).join('')}</div>
     <p class="onb-foot">You can add another one any time.</p>`);
   s.onclick = e => {
     if (e.target.closest('[data-back]')) return route();
@@ -77,9 +77,9 @@ function begin(lang, v, adding) {
 }
 
 /* ---------- rounds ---------- */
-function play(kind = 'round', firstRun = false) {
+function play(kind = 'round', firstRun = false, planned) {
   show('round', '', { cls: 'round', focus: false });
-  startRound({ kind, onExit: res => afterRound(res, firstRun) });
+  startRound({ kind, planned, onFlag: flagSheet, onExit: res => afterRound(res, firstRun) });
 }
 function afterRound(res, firstRun) {
   if (res.again) return play('round');
@@ -128,23 +128,72 @@ const chip = () => { const v = L().variant; return `<button class="chip press" d
 
 function playTab() {
   const p = playState();
-  let h, meta, btn;
-  if (p.caughtUp) { h = 'All caught up'; meta = p.paused ? 'New words are paused. Turn them back on in Settings.' : 'Today’s new words are in. Shake up your 10 wobbliest?'; btn = p.seen ? `<button class="btn btn-play" data-drill>Shake up · 10 cards</button>` : ''; }
-  else { h = p.seen ? 'Ready when you are' : 'Your first round'; meta = [p.due && `${p.due} to refresh`, p.fresh && `${p.fresh} new`].filter(Boolean).join(' · ') || 'A mix of your words'; btn = `<button class="btn btn-play" data-play>Play · 20 cards</button>`; }
+  const kind = p.caughtUp ? (p.seen ? 'drill' : null) : 'round';
+  const plan = kind ? buildRound(kind) : [];
+  let h, btn;
+  if (p.caughtUp) { h = 'All caught up'; btn = p.seen ? `<button class="btn btn-play" data-go>Shake up · ${plan.length} cards</button>` : ''; }
+  else { h = p.seen ? 'Ready when you are' : 'Your first round'; btn = `<button class="btn btn-play" data-go>Play · ${plan.length} cards</button>`; }
+  // What is in the round: refresh (due), new (new words and their recall), practice (shakiest fill).
+  const type = c => c.isNew || c.fresh ? 'new' : (ws(c.id) && ws(c.id)[c.dir] && ws(c.id)[c.dir].due <= today()) ? 'due' : 'prac';
+  const n = { due: 0, new: 0, prac: 0 }; plan.forEach(c => n[type(c)]++);
+  const nNew = new Set(plan.filter(c => c.isNew).map(c => c.id)).size;
+  const legend = [n.due && ['due', `${n.due} to refresh`], nNew && ['new', `${nNew} new ${nNew === 1 ? 'word' : 'words'}`], n.prac && ['prac', `${n.prac} to practise`]].filter(Boolean);
+  const meta = p.caughtUp ? comeBack(p) : '';
+  // Peek: the round's first new word, else a word you know well that is not in the round.
+  const ni = plan.findIndex(c => c.isNew), inRound = new Set(plan.map(c => c.id));
+  const soon = ni < 0 && !p.paused ? upcomingNew(inRound) : null;
+  const pid = ni >= 0 ? plan[ni].id : soon || knownPick(inRound);
+  const plabel = ni >= 0 ? 'New this round' : soon ? 'Coming up soon' : 'One you know';
+  const pw = pid ? view(wordById(pid)) : null, pcol = ORDER[(ni >= 0 ? ni : 0) % 5], onCob = pcol === 'cobalt';
+  const peek = pw ? `
+      <div class="peek${onCob ? ' on-cobalt' : ''}">
+        <button class="peek-flip" data-peek aria-pressed="false" aria-label="${plabel}: ${esc((pw.a ? pw.a + ' ' : '') + pw.w)}. Flip to see the meaning">
+          <span class="flipper" aria-hidden="true">
+            <span class="face front"><span class="t-caption soft">${plabel} · tap to peek</span><span class="pword" lang="${S.active}" translate="no">${esc((pw.a ? pw.a + ' ' : '') + pw.w)}</span></span>
+            <span class="face back" style="background-color:${COLORS[pcol]};background-image:${pattern(S.active, onCob).replace(/"/g, "'")}"><span class="pword">${esc(pw.en)}</span><span class="t-label" lang="${S.active}" translate="no">${esc((pw.a ? pw.a + ' ' : '') + pw.w)}</span></span>
+          </span>
+        </button>
+        <p class="sr" aria-live="polite" data-peek-live></p>
+        ${canSay(pw, 'w') ? `<button class="spk" data-peek-say aria-label="Play the word">${icon('speaker')}</button>` : ''}
+      </div>` : '';
   const l = list(), strong = l.words.filter(w => status(w.id) === 'strong').length;
   const s = show('play', `
     <div class="topbar" style="padding:0 24px">${chip()}</div>
     <div class="play-main">
+      ${peek}
       <h1 class="t-display">${h}</h1>
-      <p class="t-label soft meta tnum">${esc(meta)}</p>
+      ${meta ? `<p class="t-label soft meta">${esc(meta)}</p>` : ''}
+      ${plan.length ? `<div class="preview">
+        <div class="legend t-label tnum">${legend.map(([k, t]) => `<span><i class="pv-${k}"></i>${t}</span>`).join('')}</div>
+        <div class="pquilt" role="img" aria-label="Next round: ${legend.map(x => x[1]).join(', ')}">${plan.map(c => `<i class="pv-${type(c)}"></i>`).join('')}</div>
+      </div>` : ''}
       ${btn}
-      <a class="nextup" href="#words"><span class="grow t-body">Next up: ${esc(l.name)}</span><span class="t-body soft tnum">${strong} / ${l.words.length}</span>${icon('chev')}</a>
+      <a class="nextup" href="#words"><span class="grow t-body">${esc(l.name)}</span><span class="t-body soft tnum">${strong} / ${l.words.length} strong</span>${icon('chev')}</a>
     </div>${tabbar('play')}`, { focus: false });
   s.onclick = e => {
-    if (e.target.closest('[data-play]')) { unlockAudio(); return play('round'); }
-    if (e.target.closest('[data-drill]')) { unlockAudio(); return play('drill'); }
+    if (e.target.closest('[data-go]')) { unlockAudio(); return play(kind, false, plan); }
+    const pf = e.target.closest('[data-peek]');
+    if (pf) {
+      const on = pf.getAttribute('aria-pressed') !== 'true'; pf.setAttribute('aria-pressed', on);
+      pf.parentElement.classList.toggle('flipped', on); fx('flip');
+      $('[data-peek-live]', s).textContent = on ? pw.en : '';
+      return;
+    }
+    const sp = e.target.closest('[data-peek-say]'); if (sp) { unlockAudio(); return say(pw, 'w', sp); }
     if (e.target.closest('[data-langsheet]')) return langSheet();
   };
+}
+// Caught up: say when there is something new to do, without guilt.
+function comeBack(p) {
+  const t = today(), nd = nextDue(), nl = p.paused ? 0 : Math.min(S.settings.newPerDay, newLeft());
+  const when = d => d === t + 1 ? 'tomorrow' : 'on ' + new Date((d) * 86400000 + new Date().getTimezoneOffset() * 60000).toLocaleDateString('en-GB', { weekday: 'long' });
+  const plural = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
+  const ref = nd ? `${plural(nd.n, 'word')} to refresh` : '';
+  if (p.paused) return `New words are paused. Turn them back on in Settings.${nd ? ` ${ref} ${when(nd.day)}.` : ''}`;
+  if (nl && nd && nd.day === t + 1) return `Come back tomorrow for ${plural(nl, 'new word')} and ${nd.n} to refresh.`;
+  if (nl) return `Come back tomorrow for ${plural(nl, 'new word')}.${nd ? ` ${ref} ${when(nd.day)}.` : ''}`;
+  if (nd) return `Come back ${when(nd.day)}: ${ref}.`;
+  return 'You’ve met every word in this list.';
 }
 function langSheet() {
   const mine = Object.keys(S.langs), more = Object.keys(LANGS).filter(l => !S.langs[l]);
@@ -349,7 +398,7 @@ function installSheet() {
 async function aboutSheet() {
   let ll = [];
   try { ll = await (await fetch('content/ll-credits.json')).json(); } catch (e) { /* offline */ }
-  const used = new Set(allWords('es').concat(allWords('de')).map(w => w.w));
+  const used = new Set(Object.keys(LANGS).flatMap(l => allWords(l)).map(w => w.w));
   const rows = ll.filter(c => used.has(c.word) && c.variant !== 'es-other');
   openSheet('About Tadá', `<div class="stack">
     <p class="t-body">Tadá is a small flashcard app for the words you’ll actually use. Two minutes at a time, no backlog, no guilt.</p>

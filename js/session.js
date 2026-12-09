@@ -1,29 +1,31 @@
 // Tadá · a round of cards: 3D card flip, swipe or buttons, misses come back once, Tadá! end.
 import { S, save, L, LANGS, wordById, view, buildRound, answer, finishRound, strongCount } from './store.js';
 import { fx, say, canSay, clipFor, stopSpeech, resetStreak, unlockAudio } from './media.js';
-import { $, $$, esc, icon, vbadge, VWORD, RM } from './ui.js';
+import { $, $$, esc, icon, vbadge, VWORD, RM, sheetOpen } from './ui.js';
 
-const COLORS = { cobalt: '#2D46F5', tomato: '#FF4D2E', sun: '#FFC21A', pink: '#FF5FA8', jade: '#12B886' };
-const ORDER = ['cobalt', 'tomato', 'sun', 'pink', 'jade'];
+export const COLORS = { cobalt: '#2D46F5', tomato: '#FF4D2E', sun: '#FFC21A', pink: '#FF5FA8', jade: '#12B886' };
+export const ORDER = ['cobalt', 'tomato', 'sun', 'pink', 'jade'];
 const FLIP_MS = 420;
 const IDLE_FRONT = 5000, IDLE_BACK = 6000;
 const TH = 100; // swipe distance that commits
 
-function pattern(lang, onCobalt) {
+export function pattern(lang, onCobalt) {
   const col = onCobalt ? '%23FAF7F2' : '%2315122B';
-  const shape = LANGS[lang].pattern === 'tilde'
+  const pat = LANGS[lang].pattern;
+  const shape = pat === 'tilde'
     ? `<path d='M10 24c4-6 8-6 12 0s8 6 12 0' fill='none' stroke='${col}' stroke-width='3' stroke-linecap='round'/>`
+    : pat === 'grave' ? `<path d='M18 15l8 12' fill='none' stroke='${col}' stroke-width='3.5' stroke-linecap='round'/>`
     : `<circle cx='17' cy='22' r='3' fill='${col}'/><circle cx='27' cy='22' r='3' fill='${col}'/>`;
   return `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><g opacity='.1'>${shape}</g></svg>")`;
 }
 
 let R = null; // the running round
 
-export function startRound({ kind = 'round', onExit }) {
+export function startRound({ kind = 'round', onExit, planned, onFlag }) {
   unlockAudio(); resetStreak();
-  const queue = buildRound(kind).map((c, k) => ({ ...c, color: ORDER[k % 5], slot: k }));
+  const queue = (planned || buildRound(kind)).map((c, k) => ({ ...c, color: ORDER[k % 5], slot: k }));
   const scr = $('#round');
-  R = { kind, onExit, queue, total: queue.length, firsts: [], strong: [], cur: null, busy: false, scr };
+  R = { kind, onExit, onFlag, queue, total: queue.length, firsts: [], strong: [], cur: null, busy: false, scr };
   scr.innerHTML = `
     <header class="topbar">
       <button class="icon-btn" data-quit aria-label="End round">${icon('close')}</button>
@@ -34,7 +36,7 @@ export function startRound({ kind = 'round', onExit }) {
     <div class="actions${S.rounds >= 3 ? ' icons' : ''}" role="group" aria-label="How did you do?">
       ${['l', 'u', 'r'].map(v => `<button class="act" data-v="${v}" disabled aria-keyshortcuts="${{ l: 'ArrowLeft', u: 'ArrowUp', r: 'ArrowRight' }[v]}">${icon({ l: 'x', u: 'wave', r: 'check' }[v], 'vi')}<span class="lbl">${VWORD[v]}</span></button>`).join('')}
     </div>
-    <p class="keys t-caption" aria-hidden="true">Space flips · ← missed · ↑ barely · → got it · S hear it · Esc ends</p>
+    <p class="keys t-caption" aria-hidden="true">Space flips · ← not yet · ↑ almost · → knew it · S hear it · Esc ends</p>
     <p class="sr" aria-live="polite" data-live></p>`;
   $('[data-quit]', scr).onclick = quit;
   $('.actions', scr).onclick = e => { const b = e.target.closest('.act'); if (b && !b.disabled) commit(b.dataset.v); };
@@ -60,13 +62,14 @@ function cardHTML(c, peek) {
       : `<p class="word">${esc(w.en)}</p><p class="tw"><span class="t-label" lang="${lang}" translate="no">${art}${esc(w.w)}</span>${spk('w')}</p>`}
     ${w.n ? `<p class="t-label" style="opacity:.75" lang="${lang}" translate="no">${esc(w.n)}</p>` : ''}
     ${clip ? `<p class="t-caption cred">Voice: ${esc(clip.credit[0])}, ${esc(clip.credit[1])} · ${esc(clip.credit[2])} · Lingua Libre</p>` : ''}
+    ${R && R.onFlag ? `<button class="cflag" data-flag aria-label="Flag a mistake in this card">${icon('flag')}</button>` : ''}
     <div class="sent"><p class="tw"><span class="es t-body" lang="${lang}" translate="no">${esc(w.s)}</span>${spk('s')}</p><p class="en">${esc(w.se)}</p></div>`;
   return `<div class="card${peek ? ' peek' : ''}${onCobalt ? ' on-cobalt' : ''}" data-id="${esc(c.id)}" data-color="${c.color}" ${peek ? 'aria-hidden="true"' : ''}>
     <div class="flipper">
-      <div class="face front" role="button" tabindex="${peek ? -1 : 0}" aria-label="${recall ? 'Say it in ' + langName + ': ' + esc(w.en) : esc(w.a + ' ' + w.w)}. Tap to flip">${tag}${front}<p class="tapme t-label soft" aria-hidden="true">Tap to flip</p></div>
+      <div class="face front" role="button" tabindex="${peek ? -1 : 0}" aria-label="${recall ? 'Say it in ' + langName + ': ' + esc(w.en) : esc((w.a ? w.a + ' ' : '') + w.w)}. Tap to flip">${tag}${front}<p class="tapme t-label soft" aria-hidden="true">Tap to flip</p></div>
       <div class="face back" style="background-color:${COLORS[c.color]};background-image:${pattern(lang, onCobalt).replace(/"/g, "'")}" aria-live="polite">${back}</div>
     </div>
-    <div class="stamp r" aria-hidden="true">${vbadge('r')}Got it</div><div class="stamp l" aria-hidden="true">${vbadge('l')}Missed</div><div class="stamp u" aria-hidden="true">${vbadge('u')}Barely</div>
+    <div class="stamp r" aria-hidden="true">${vbadge('r')}${VWORD.r}</div><div class="stamp l" aria-hidden="true">${vbadge('l')}${VWORD.l}</div><div class="stamp u" aria-hidden="true">${vbadge('u')}${VWORD.u}</div>
   </div>`;
 }
 
@@ -87,7 +90,7 @@ function render() {
   bind(R.cur);
   idle(IDLE_FRONT, nudgeFlip);
   if (!S.introSeen) intro();
-  if (S.hintsLeft > 0 && !$('.hint', R.scr)) $('.deck', R.scr).insertAdjacentHTML('beforeend', `<div class="hint" aria-hidden="true"><b class="hl">← Missed</b><b class="hu">↑ Barely</b><b class="hr">Got it →</b></div>`);
+  if (S.hintsLeft > 0 && !$('.hint', R.scr)) $('.deck', R.scr).insertAdjacentHTML('beforeend', `<div class="hint" aria-hidden="true"><b class="hl">← Not yet</b><b class="hu">↑ Almost</b><b class="hr">Knew it →</b></div>`);
   if (document.activeElement === document.body || R.scr.contains(document.activeElement)) $('.front', R.cur).focus({ preventScroll: true });
 }
 
@@ -111,7 +114,7 @@ function flip() {
 
 function showHints(ms) {
   let h = $('.hint', R.scr);
-  if (!h) { $('.deck', R.scr).insertAdjacentHTML('beforeend', `<div class="hint" aria-hidden="true"><b class="hl">← Missed</b><b class="hu">↑ Barely</b><b class="hr">Got it →</b></div>`); h = $('.hint', R.scr); void h.offsetWidth; }
+  if (!h) { $('.deck', R.scr).insertAdjacentHTML('beforeend', `<div class="hint" aria-hidden="true"><b class="hl">← Not yet</b><b class="hu">↑ Almost</b><b class="hr">Knew it →</b></div>`); h = $('.hint', R.scr); void h.offsetWidth; }
   h.classList.add('show'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('show'), ms);
 }
 function idle(ms, fn) { clearTimeout(R.idleT); R.idleT = setTimeout(() => { if (R && !R.ended && !R.busy && !R.introOpen) fn(); }, ms); }
@@ -210,6 +213,8 @@ function bind(el) {
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   el.addEventListener('click', e => {
     if (dragged) { dragged = false; e.stopPropagation(); return; }
+    const fl = e.target.closest('[data-flag]');
+    if (fl) { e.stopPropagation(); clearTimeout(R.idleT); return R.onFlag(el.dataset.id, view(wordById(el.dataset.id))); }
     const b = e.target.closest('[data-say]'); if (!b || b.disabled) return;
     e.stopPropagation(); say(view(wordById(el.dataset.id)), b.dataset.say, b);
   });
@@ -218,7 +223,7 @@ function bind(el) {
 function centreFlip() { flip(); }
 
 function onKey(e) {
-  if (!R || R.ended || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!R || R.ended || e.metaKey || e.ctrlKey || e.altKey || sheetOpen()) return;
   if (e.target.closest('input,textarea')) return;
   if (e.key === 'Escape') { e.preventDefault(); return quit(); }
   if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); if (!flipped()) centreFlip(); return; }
@@ -257,7 +262,7 @@ function end(early) {
       <div class="stack-8"><h1 tabindex="-1">${titleHTML}</h1><p class="t-body">${esc(lead)}</p></div>
       ${chips.length ? `<div class="chips">${chips.map((c, k) => `<span class="pill-sun${gold ? '' : ' plain'}" style="animation-delay:${200 + k * 60}ms" lang="${S.active}" translate="no">${esc(c)}</span>`).join('')}</div>` : ''}
       <div class="result">
-      <div class="tiles">${[['r', 'got it', 'jade'], ['u', 'barely', 'sun'], ['l', 'missed', 'tomato']].map(([v, t, c]) => `<div><b>${n[v]}</b><span class="t-label" style="--dot:var(--${c})">${t}</span></div>`).join('')}</div>
+      <div class="tiles">${[['r', 'knew it', 'jade'], ['u', 'almost', 'sun'], ['l', 'not yet', 'tomato']].map(([v, t, c]) => `<div><b>${n[v]}</b><span class="t-label" style="--dot:var(--${c})">${t}</span></div>`).join('')}</div>
       <div class="quilt" role="img" aria-label="Your ${R.total} cards as colours">${Array.from({ length: R.total }, (_, k) => { const f = R.firsts[k]; return `<i style="animation-delay:${400 + k * 20}ms;${f && f.v !== 'l' ? 'background:' + COLORS[f.color] : ''}"></i>`; }).join('')}</div>
       </div>
     </div>
@@ -265,11 +270,11 @@ function end(early) {
       <button class="btn btn-ink" data-done>Done</button>
       ${early ? '' : '<button class="btn btn-white" data-again>One more round</button>'}
     </div>
-    <p class="sr" aria-live="polite">${esc(title)}. ${esc(lead)} ${chips.map(esc).join(', ')}. ${n.r} got it, ${n.u} barely, ${n.l} missed.</p>`;
+    <p class="sr" aria-live="polite">${esc(title)}. ${esc(lead)} ${chips.map(esc).join(', ')}. ${n.r} knew it, ${n.u} almost, ${n.l} not yet.</p>`;
   const kind = R.kind, onExit = R.onExit, played = R.firsts.length;
   $('[data-done]', scr).onclick = () => onExit({ played, kind, early, again: false });
   const ag = $('[data-again]', scr); if (ag) ag.onclick = () => onExit({ played, kind, early, again: true });
-  // Pink flood from the centre, then the end screen.
+  // Tomato flood from the centre (same as the splash), then the end screen.
   const app = $('#app'), fl = document.createElement('div'); fl.className = 'endflood'; app.append(fl);
   const show = () => { $$('.screen').forEach(s => s.hidden = s !== scr); scr.classList.remove('enter'); void scr.offsetWidth; scr.classList.add('enter'); $('h1', scr).focus({ preventScroll: true }); fx(gold || !early ? 'end' : 'tap'); };
   if (RM()) { fl.remove(); show(); return; }

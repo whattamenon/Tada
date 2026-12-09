@@ -6,6 +6,19 @@ When you release: add an entry here, bump `VERSION` in `sw.js` and `APP_VERSION`
 
 ## [Unreleased]
 
+## [0.5.0] - not released yet (waiting for Siddharth's go-ahead)
+
+### Added
+- Italian: First 100 everyday words (no grammar words, no conjugation notes), each checked against the wordfreq top 10,000 and woven by word type like Spanish and German. Italy flag and a grave-accent card pattern. Audio uses the phone's Italian voice (no human clips yet). Translations and sentences are drafts that need a native check.
+- Play screen: a peek card for a word from your next round (tap to flip, speaker to hear it). It shows the round's first new word, or the next new word coming up, or a word you know well. Below it, a preview of the round as 20 squares with a legend (to refresh, new words, to practise). The Play button starts exactly the round you previewed.
+- All caught up now says when to come back, for example "Come back tomorrow for 15 new words and 6 to refresh."
+- Flag a mistake straight from the back of a card (small flag icon). The round waits while the sheet is open.
+
+### Changed
+- Answer labels are now Knew it, Almost and Not yet (were Got it, Barely, Missed), on buttons, swipe hints, stamps, the end screen and keyboard help.
+- The end screen is tomato, the same as the splash flood (was pink).
+- Elided Italian articles display without a space (l’acqua).
+
 ## [0.4.0] - 2026-12-08
 
 Third round of tester feedback.

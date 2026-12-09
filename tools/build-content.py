@@ -8,7 +8,7 @@ PROTO = {  # feel-prototype word order (index = clip number)
  'de': 'Wasser Haus essen Hund heute Straße schön Zeit sprechen Morgen immer Buch klein Nacht wollen Arbeit jetzt Stadt wissen Strand'.split()}
 LL_SRC = os.environ.get('LL_DIR', '/mnt/user-data/uploads/Tadá/tada-audio')
 def slug(w):
-    s = unicodedata.normalize('NFKD', w.lower().replace('ß', 'ss').replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue').replace('ñ', 'ny')).encode('ascii', 'ignore').decode()
+    s = unicodedata.normalize('NFKD', w.lower().replace('ß', 'ss').replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue').replace('ñ', 'ny').replace('’', '-').replace("'", '-')).encode('ascii', 'ignore').decode()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 ll = []
 p = os.path.join(LL_SRC, 'll-credits.min.json')
@@ -18,7 +18,7 @@ if os.path.exists(p):
 else:
     ll = json.load(open(os.path.join(ROOT, 'content', 'll-credits.json')))
 TOP = 10000
-for lang in ['es', 'de']:
+for lang in ['es', 'de', 'it']:
     rows = []
     ranks = {w: i + 1 for i, w in enumerate(top_n_list(lang, TOP))}
     for line in open(os.path.join(ROOT, 'content', f'{lang}.tsv'), encoding='utf-8'):
@@ -35,7 +35,7 @@ for lang in ['es', 'de']:
             ow, os_ = (o419.split('|') + [''])[:2]
             r['v419'] = {k: v for k, v in (('w', ow), ('s', os_)) if v}
         r['au'] = {}
-        variants = ['es', 'es-419'] if lang == 'es' else ['de']
+        variants = {'es': ['es', 'es-419'], 'de': ['de'], 'it': ['it']}[lang]
         for v in variants:
             c = next((c for c in ll if c['variant'] == v and c['word'] == word), None)
             src = os.path.join(LL_SRC, 'audio', 'll', v, f"w{c['i']}.mp3") if c else None
@@ -44,13 +44,14 @@ for lang in ['es', 'de']:
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 if os.path.exists(src): shutil.copyfile(src, dst)
                 r['au'][v] = {'ll': [c['author'], c['speaker_place'], c['licence'], c['commons_url']]}
-            if word in PROTO[lang]:
+            if word in PROTO.get(lang, []):
                 i = PROTO[lang].index(word)
                 src = os.path.join(os.environ.get('PROTO_AUDIO', '/mnt/project-files/prototype/audio'), v, f'w{i}.mp3')
                 dst = os.path.join(ROOT, 'audio', 'tts', v, slug(word) + '.mp3')
                 if os.path.exists(src):
                     os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst)
                     r['au'].setdefault(v, {})['tts'] = 1
+        if art.endswith(('’', "'")): r['w'], r['a'] = art + word, ''  # elided article (l’acqua) has no space
         if not r['au']: del r['au']
         rows.append(r)
     # Order: most frequent first within each kind of word, then woven together so every round

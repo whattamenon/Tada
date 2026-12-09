@@ -2,7 +2,7 @@
 
 Words that pop. Two minutes at a time.
 
-A playful flashcard web app for everyday Spanish (Spain and Latin America) and German words. Static site: no build step, no account, no server. Progress lives in the browser; Settings has backup and restore.
+A playful flashcard web app for everyday Spanish (Spain and Latin America) German and Italian words. Static site: no build step, no account, no server. Progress lives in the browser; Settings has backup and restore.
 
 **Live:** https://whattamenon.github.io/Tada/
 

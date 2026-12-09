@@ -20,10 +20,11 @@ const P = {
   speaker: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  flag: '<path d="M5 21V4h12l-2 4 2 4H5"/>',
 };
 export const icon = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 export const VICON = { r: 'check', u: 'wave', l: 'x' };
-export const VWORD = { r: 'Got it', u: 'Barely', l: 'Missed' };
+export const VWORD = { r: 'Knew it', u: 'Almost', l: 'Not yet' };
 export const vbadge = v => `<span class="vbadge ${v}">${icon(VICON[v])}</span>`;
 
 // Our own flags, simplified (no emoji). Mexico gets its emblem so it never reads as Italy.
@@ -34,8 +35,10 @@ export function flag(code, w = 32) {
     es: [['#C60B1E', 0, 5.5], ['#FFC400', 5.5, 16.5], ['#C60B1E', 16.5, 22]],
     de: [['#15122B', 0, 7.33], ['#DD0000', 7.33, 14.67], ['#FFCC00', 14.67, 22]],
   };
+  const vbands = { it: ['#009246', '#FFFFFF', '#CE2B37'] };
   let body;
   if (code === 'mx') body = '<rect width="10.67" height="22" fill="#006847"/><rect x="10.67" width="10.67" height="22" fill="#fff"/><rect x="21.33" width="10.67" height="22" fill="#CE1126"/><circle cx="16" cy="10.5" r="2.6" fill="#8C5A2B"/><path d="M13.2 13.2q2.8 2 5.6 0" stroke="#3E8B3A" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+  else if (vbands[code]) body = vbands[code].map((c, i) => `<rect x="${i * 10.67}" width="10.67" height="22" fill="${c}"/>`).join('');
   else body = bands[code].map(([c, a, b]) => `<rect y="${a}" width="32" height="${b - a}" fill="${c}"/>`).join('');
   return `<svg class="flag" width="${w}" height="${h}" viewBox="0 0 32 22" aria-hidden="true"><clipPath id="${id}"><rect width="32" height="22" rx="4"/></clipPath><g clip-path="url(#${id})">${body}</g></svg>`;
 }

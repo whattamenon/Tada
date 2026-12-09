@@ -1,16 +1,19 @@
 // Tadá · state, persistence and scheduling. Everything lives on this device (localStorage).
 import es from '../data/es.js';
 import de from '../data/de.js';
+import it from '../data/it.js';
 
-export const DATA = { es, de };
+export const DATA = { es, de, it };
 export const LANGS = {
   es: { name: 'Spanish', variants: ['es-ES', 'es-419'], pattern: 'tilde' },
   de: { name: 'German', variants: ['de'], pattern: 'umlaut' },
+  it: { name: 'Italian', variants: ['it'], pattern: 'grave' },
 };
 export const VARIANTS = {
   'es-ES': { lang: 'es', name: 'Spain', full: 'Spanish (Spain)', sub: 'Spain’s accent and words', flag: 'es', code: 'ES', dir: 'es', tags: ['es-ES', 'es'] },
   'es-419': { lang: 'es', name: 'Latin America', full: 'Spanish (Latin America)', sub: 'Latin American accent and words', flag: 'mx', code: 'ES', dir: 'es-419', tags: ['es-MX', 'es-US', 'es-419', 'es-CO', 'es-AR', 'es'] },
   de: { lang: 'de', name: 'Germany', full: 'German', sub: 'Germany', flag: 'de', code: 'DE', dir: 'de', tags: ['de-DE', 'de'] },
+  it: { lang: 'it', name: 'Italy', full: 'Italian', sub: 'Italy', flag: 'it', code: 'IT', dir: 'it', tags: ['it-IT', 'it'] },
 };
 
 const KEY = 'tada-v1';
@@ -88,6 +91,27 @@ function shakiest(n, exclude) {
   return cand.sort((a, b) => a.k - b.k).slice(0, n).map(({ id, dir }) => ({ id, dir }));
 }
 
+// A word to peek at on Play when the next round has no new word: the best-known seen word outside the round.
+export function knownPick(exclude) {
+  let best = null;
+  for (const [id, s] of Object.entries(L().words)) {
+    if (s.hidden || !wordById(id) || exclude.has(id)) continue;
+    const k = (s.c ? s.c.ivl : 0) + (s.r ? s.r.ivl : 0);
+    if (!best || k > best.k) best = { id, k };
+  }
+  return best && best.id;
+}
+export const upcomingNew = exclude => list().words.find(w => !L().words[w.id] && !exclude.has(w.id))?.id;
+// When there is something to do again: the next day any card falls due, and how many fall due that day.
+export function nextDue() {
+  let day = Infinity, n = 0;
+  for (const s of Object.values(L().words)) {
+    if (s.hidden) continue;
+    for (const d of ['r', 'c']) if (s[d]) { if (s[d].due < day) { day = s[d].due; n = 0; } if (s[d].due === day) n++; }
+  }
+  return day === Infinity ? null : { day, n };
+}
+export const newLeft = () => list().words.filter(w => !L().words[w.id]).length;
 export function playState() {
   const due = dueCards().length, left = newLeftToday(), avail = nextNew(left).length;
   const paused = S.settings.newPerDay === 0;

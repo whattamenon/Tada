@@ -1,0 +1,104 @@
+# Tadá · Italian · First 100 everyday words. Word choice: wordfreq (CC BY-SA 4.0); hand-filtered to everyday content words
+# (no grammar words like essere/avere, no conjugation notes), then ordered by wordfreq frequency. tools/build-content.py checks each is in the top 10,000.
+# Glosses, sentences and translations: Claude draft, NEEDS NATIVE REVIEW.
+# word	article	english	note	sentence	sentence_en	pos
+ciao		hi; bye		Ciao, come stai?	Hi, how are you?	phrase
+grazie		thank you		Grazie mille!	Thanks a lot!	phrase
+prego		you're welcome; please, go ahead		Prego, entra pure.	Please, come in.	phrase
+scusa		sorry; excuse me		Scusa, dov'è la stazione?	Excuse me, where's the station?	phrase
+buongiorno		good morning; hello		Buongiorno, un caffè per favore.	Good morning, a coffee please.	phrase
+sì		yes		Sì, certo!	Yes, of course!	adv
+no		no		No, grazie.	No, thanks.	adv
+oggi		today		Oggi fa caldo.	It's hot today.	adv
+domani		tomorrow		Ci vediamo domani!	See you tomorrow!	adv
+ieri		yesterday		Ieri ho lavorato tanto.	I worked a lot yesterday.	adv
+adesso		now		Adesso non posso.	I can't right now.	adv
+qui		here		Abito qui vicino.	I live near here.	adv
+sempre		always		Arriva sempre in ritardo.	He's always late.	adv
+mai		never		Non bevo mai caffè.	I never drink coffee.	adv
+molto		very; a lot		Mi piace molto!	I like it a lot!	adv
+tardi		late		È già tardi.	It's already late.	adv
+buono		good; tasty		Questo pane è buono.	This bread is good.	adj
+bello		beautiful; nice		Che bella giornata!	What a beautiful day!	adj
+grande		big		Roma è una città grande.	Rome is a big city.	adj
+piccolo		small		Ho un cane piccolo.	I have a small dog.	adj
+nuovo		new		Ho un telefono nuovo.	I have a new phone.	adj
+vecchio		old		La casa è vecchia.	The house is old.	adj
+caldo		hot; warm		Il caffè è caldo.	The coffee is hot.	adj
+freddo		cold		Oggi fa freddo.	It's cold today.	adj
+felice		happy		Sono felice di vederti.	I'm happy to see you.	adj
+stanco		tired		Sono molto stanco.	I'm very tired.	adj
+facile		easy		È facile!	It's easy!	adj
+difficile		difficult		L'esame è difficile.	The exam is hard.	adj
+pronto		ready; hello (on the phone)		La cena è pronta!	Dinner is ready!	adj
+libero		free (not busy)		Sei libero stasera?	Are you free tonight?	adj
+aperto		open		Il negozio è aperto.	The shop is open.	adj
+mangiare		to eat		Andiamo a mangiare?	Shall we go and eat?	verb
+bere		to drink		Vuoi bere qualcosa?	Do you want something to drink?	verb
+parlare		to speak; to talk		Parli italiano?	Do you speak Italian?	verb
+andare		to go		Andiamo al mare!	Let's go to the sea!	verb
+venire		to come		Vieni con me?	Are you coming with me?	verb
+vedere		to see		Ci vediamo dopo!	See you later!	verb
+sapere		to know		Non lo so.	I don't know.	verb
+volere		to want		Voglio un gelato.	I want an ice cream.	verb
+dormire		to sleep		Ho dormito bene.	I slept well.	verb
+lavorare		to work		Lavoro in un ufficio.	I work in an office.	verb
+comprare		to buy		Devo comprare il pane.	I need to buy bread.	verb
+aspettare		to wait		Aspetta un attimo!	Wait a moment!	verb
+capire		to understand		Non capisco.	I don't understand.	verb
+aiutare		to help		Posso aiutarti?	Can I help you?	verb
+pagare		to pay		Posso pagare con la carta?	Can I pay by card?	verb
+cercare		to look for		Cerco la stazione.	I'm looking for the station.	verb
+trovare		to find		Non trovo le chiavi.	I can't find my keys.	verb
+prendere		to take; to have (food, drink)		Prendo un caffè.	I'll have a coffee.	verb
+chiamare		to call		Ti chiamo stasera.	I'll call you tonight.	verb
+leggere		to read		Mi piace leggere.	I like reading.	verb
+scrivere		to write		Scrivimi un messaggio.	Send me a message.	verb
+giocare		to play		I bambini giocano fuori.	The kids are playing outside.	verb
+aprire		to open		Puoi aprire la finestra?	Can you open the window?	verb
+ricordare		to remember		Non ricordo il suo nome.	I don't remember his name.	verb
+giorno	il	day		Buon giorno!	Have a good day!	noun
+notte	la	night		Buona notte!	Good night!	noun
+settimana	la	week		Ci vediamo la settimana prossima.	See you next week.	noun
+anno	l’	year		Buon anno!	Happy New Year!	noun
+ora	l’	hour		Il film dura due ore.	The film is two hours long.	noun
+casa	la	house; home		Torno a casa.	I'm going home.	noun
+strada	la	street; road		Abito in questa strada.	I live on this street.	noun
+città	la	city; town		Milano è una città grande.	Milan is a big city.	noun
+lavoro	il	work; job		Vado al lavoro in bici.	I cycle to work.	noun
+soldi	i	money		Non ho soldi.	I don't have any money.	noun
+acqua	l’	water		Un'acqua naturale, per favore.	A still water, please.	noun
+caffè	il	coffee		Un caffè, per favore.	A coffee, please.	noun
+pane	il	bread		Il pane è fresco.	The bread is fresh.	noun
+vino	il	wine		Un bicchiere di vino rosso.	A glass of red wine.	noun
+amico	l’	friend		Lui è il mio migliore amico.	He's my best friend.	noun
+famiglia	la	family		La mia famiglia è grande.	My family is big.	noun
+madre	la	mother		Mia madre è a casa.	My mother is at home.	noun
+padre	il	father		Mio padre cucina bene.	My father cooks well.	noun
+bambino	il	child; little boy		Il bambino dorme.	The child is sleeping.	noun
+uomo	l’	man		Chi è quell'uomo?	Who's that man?	noun
+donna	la	woman		Quella donna è mia zia.	That woman is my aunt.	noun
+nome	il	name		Come ti chiami? Qual è il tuo nome?	What's your name?	noun
+tempo	il	time; weather		Che tempo fa?	What's the weather like?	noun
+mattina	la	morning		Corro ogni mattina.	I run every morning.	noun
+sera	la	evening		Buona sera!	Good evening!	noun
+cosa	la	thing		Che cosa vuoi?	What do you want?	noun
+mondo	il	world		Voglio girare il mondo.	I want to travel the world.	noun
+paese	il	country; village		È un paese bellissimo.	It's a beautiful country.	noun
+treno	il	train		Il treno è in ritardo.	The train is late.	noun
+macchina	la	car		Ho lasciato la macchina qui.	I left the car here.	noun
+biglietto	il	ticket		Un biglietto per Roma, per favore.	A ticket to Rome, please.	noun
+stanza	la	room		La stanza è piccola.	The room is small.	noun
+porta	la	door		Chiudi la porta, per favore.	Close the door, please.	noun
+libro	il	book		Sto leggendo un bel libro.	I'm reading a good book.	noun
+telefono	il	phone		Il mio telefono è scarico.	My phone is dead.	noun
+cane	il	dog		Il cane vuole uscire.	The dog wants to go out.	noun
+gatto	il	cat		Il gatto dorme sul divano.	The cat sleeps on the sofa.	noun
+mare	il	sea		Andiamo al mare domenica.	Let's go to the sea on Sunday.	noun
+sole	il	sun		Oggi c'è il sole.	It's sunny today.	noun
+negozio	il	shop		Il negozio chiude alle otto.	The shop closes at eight.	noun
+ristorante	il	restaurant		Conosco un buon ristorante.	I know a good restaurant.	noun
+conto	il	bill		Il conto, per favore.	The bill, please.	noun
+festa	la	party		Vieni alla festa sabato?	Are you coming to the party on Saturday?	noun
+viaggio	il	trip		Buon viaggio!	Have a good trip!	noun
+cibo	il	food		Il cibo qui è ottimo.	The food here is great.	noun
