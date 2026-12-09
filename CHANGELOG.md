@@ -6,7 +6,7 @@ When you release: add an entry here, bump `VERSION` in `sw.js` and `APP_VERSION`
 
 ## [Unreleased]
 
-## [0.5.0] - not released yet (waiting for Siddharth's go-ahead)
+## [0.5.0] - 2026-12-09
 
 ### Added
 - Italian: First 100 everyday words (no grammar words, no conjugation notes), each checked against the wordfreq top 10,000 and woven by word type like Spanish and German. Italy flag and a grave-accent card pattern. Audio uses the phone's Italian voice (no human clips yet). Translations and sentences are drafts that need a native check.
